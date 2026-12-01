@@ -46,7 +46,7 @@
     </a>
     <a class="section-nav-btn" href="#locksmith">
       <span class="section-nav-icon"><img src="images/nav/locksmith.png" alt=""></span>
-      <span class="section-nav-title">Автомобилен ключар 24/7</span>
+      <span class="section-nav-title">Ключарски услуги 24/7</span>
     </a>
     <a class="section-nav-btn" href="#services">
       <span class="section-nav-icon"><img src="images/nav/services.png" alt=""></span>
@@ -231,16 +231,43 @@
   </section>
 
   <!-- LOCKSMITH -->
-  <div class="divider" id="locksmith"><span>Автомобилен ключар 24/7</span></div>
+  <div class="divider" id="locksmith"><span>Ключарски услуги 24/7</span></div>
   <section class="locksmith-section">
-    <div class="locksmith-card">
-      <div class="locksmith-icon"><img src="images/nav/locksmith.png" alt=""></div>
-      <div class="locksmith-actions">
-        <button class="contact-cta" onclick="openService(4)">Информация за услугата</button>
-        <button class="contact-cta" onclick="openContactModal()">Свържи се</button>
-      </div>
+    <div class="services-grid locksmith-grid">
+
+      <button class="service-btn" onclick="openLock(0)">
+        <span class="service-icon"><img src="images/locksmith/household.png" alt=""></span>
+        <span class="service-title">Битови ключове</span>
+      </button>
+
+      <button class="service-btn" onclick="openLock(1)">
+        <span class="service-icon"><img src="images/locksmith/remote.png" alt=""></span>
+        <span class="service-title">Дистанционни управления и контрол на достъпа</span>
+      </button>
+
+      <button class="service-btn" onclick="openLock(2)">
+        <span class="service-icon"><img src="images/locksmith/car.png" alt=""></span>
+        <span class="service-title">Автомобилни ключове</span>
+      </button>
+
+    </div>
+    <div class="locksmith-actions">
+      <button class="contact-cta" onclick="openContactModal()">Свържи се</button>
+      <a class="contact-cta" href="pricelist.html">Ценова листа</a>
     </div>
   </section>
+
+  <!-- LOCKSMITH MODAL -->
+  <div class="service-modal-overlay" id="lockModal" onclick="if(event.target===this)closeLock()">
+    <div class="service-modal">
+      <span class="service-modal-close" onclick="closeLock()">✕</span>
+      <div class="service-modal-icon" id="lockModalIcon"></div>
+      <h3 class="lock-modal-title" id="lockModalTitle"></h3>
+      <div class="service-modal-rule"></div>
+      <div class="lock-modal-body" id="lockModalBody"></div>
+    </div>
+  </div>
+
 
   <!-- SERVICES -->
   <div class="divider" id="services"><span>Услуги в автомобилния бранш</span></div>
@@ -471,7 +498,7 @@
       const svc = (window.KA && window.KA.services) ? window.KA.services[i] : null;
       if (!svc) return;
       const lang = window.KA_LANG || 'bg';
-      const icons = ['services/import', 'services/service', 'services/insurance', 'services/kat', 'nav/locksmith'];
+      const icons = ['services/import', 'services/service', 'services/insurance', 'services/kat'];
       document.getElementById('serviceModalIcon').innerHTML = '<img src="images/' + icons[i] + '.png" alt="">';
       document.getElementById('serviceModalTitle').textContent = svc.title[lang] || svc.title.bg;
       document.getElementById('serviceModalText').textContent = svc.text[lang] || svc.text.bg;
@@ -482,7 +509,28 @@
       document.getElementById('serviceModal').classList.remove('open');
       document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeService(); closeContactModal(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeService(); closeContactModal(); closeLock(); } });
+    // Locksmith services: popup with the list for the chosen group, in the current language
+    function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+    function openLock(i) {
+      const L = window.KA && window.KA.locksmith;
+      if (!L || !L.groups[i]) return;
+      const lang = window.KA_LANG || 'bg';
+      const t = o => o[lang] || o.bg;
+      const g = L.groups[i];
+      document.getElementById('lockModalIcon').innerHTML = '<img src="images/locksmith/' + g.icon + '.png" alt="">';
+      document.getElementById('lockModalTitle').textContent = t(g.title);
+      let html = '';
+      g.parts.forEach(p => {
+        if (p.title) html += '<div class="lock-modal-sub">' + (p.num ? '<span>' + p.num + '</span>' : '') + escHtml(t(p.title)) + '</div>';
+        html += '<ul class="lock-modal-list">' + p.items.map(it => '<li>' + escHtml(t(it)) + '</li>').join('') + '</ul>';
+      });
+      html += '<p class="lock-modal-note">' + escHtml(t(L.note)) + '</p>';
+      document.getElementById('lockModalBody').innerHTML = html;
+      document.getElementById('lockModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLock() { document.getElementById('lockModal').classList.remove('open'); document.body.style.overflow = ''; }
     function openContactModal() { document.getElementById('contactModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
     function closeContactModal() { document.getElementById('contactModal').classList.remove('open'); document.body.style.overflow = ''; }
     // Fast animated scrolling inside the home page (nav logo, hero, section buttons)

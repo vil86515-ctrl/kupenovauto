@@ -20,13 +20,17 @@
     'Налични автомобили': { ru: 'Доступные автомобили', en: 'Available Vehicles' },
     'Услуги': { ru: 'Услуги', en: 'Services' },
     'Натисни': { ru: 'Нажмите', en: 'Click' },
-    'Информация за услугата': { ru: 'Информация об услуге', en: 'About the service' },
     'Внос от чужбина по запитване': { ru: 'Импорт из-за рубежа по запросу', en: 'Import from abroad on request' },
     'Доверен сервиз и резервни части': { ru: 'Проверенный сервис и запчасти', en: 'Trusted service and spare parts' },
     'Застрахователен брокер': { ru: 'Страховой брокер', en: 'Insurance broker' },
     'Регистрация в КАТ': { ru: 'Регистрация в КАТ', en: 'Vehicle registration (KAT)' },
     'Автомобили на склад': { ru: 'Автомобили в наличии', en: 'Cars in Stock' },
-    'Автомобилен ключар 24/7': { ru: 'Автомобильный ключник 24/7', en: 'Car Locksmith 24/7' },
+    'Ключарски услуги 24/7': { ru: 'Ключи и замки 24/7', en: '24/7 Locksmith Services' },
+    'Битови ключове': { ru: 'Бытовые ключи', en: 'Household keys' },
+    'Дистанционни управления и контрол на достъпа': { ru: 'Пульты управления и контроль доступа', en: 'Remote controls and access control' },
+    'Автомобилни ключове': { ru: 'Автомобильные ключи', en: 'Automotive keys' },
+    'Ценова листа': { ru: 'Прайс-лист', en: 'Price list' },
+    'Изтегли PDF': { ru: 'Скачать PDF', en: 'Download PDF' },
     'Услуги в автомобилния бранш': { ru: 'Автомобильные услуги', en: 'Automotive Services' },
     'Брандови продукти': { ru: 'Брендовая продукция', en: 'Branded Products' },
     'Мърч': { ru: 'Мерч', en: 'Merch' },
@@ -217,14 +221,6 @@
         ru: 'Полностью берём на себя процесс регистрации Вашего автомобиля через проверенного регистратора.',
         en: 'We take care of the entire registration process for your vehicle through a trusted registration agent.'
       }
-    },
-    {
-      title: { bg: 'Автомобилен ключар 24/7', ru: 'Автомобильный ключник 24/7', en: 'Car Locksmith 24/7' },
-      text: {
-        bg: '• Дубликат на автомобилен ключ\n• Дубликат на битов ключ и чип за достъп\n• Ремонт на автомобилен ключ\n• Намиране на резервни компоненти\n• Идваме на място — на посочен от Вас адрес\n• На разположение денонощно, 7 дни в седмицата',
-        ru: '• Дубликат автомобильного ключа\n• Дубликат бытового ключа и чипа доступа\n• Ремонт автомобильного ключа\n• Поиск запасных компонентов\n• Выезд на место — по указанному Вами адресу\n• Работаем круглосуточно, 7 дней в неделю',
-        en: '• Car key duplication\n• House key and access chip duplication\n• Car key repair\n• Sourcing replacement components\n• On-site service at an address of your choice\n• Available around the clock, 7 days a week'
-      }
     }
   ];
 
@@ -261,6 +257,7 @@
     '.filter-btn-pre',
     '.filter-option',
     '.service-modal-title',
+    '.pl-pdf',
     '.service-modal-text',
     '.product-sub',
     '.product-specs-title',
@@ -327,7 +324,56 @@
     applyLang(saved);
   }
 
-  window.KA = { tr: tr, applyLang: applyLang, services: SERVICES, get lang() { return LANG; } };
+  const k = (bg, ru, en) => ({ bg, ru, en });
+  const LOCKSMITH = {
+    note: k('Всички услуги се извършват след проверка на собственост.', 'Все услуги оказываются после проверки права собственности.', 'All services are performed after verification of ownership.'),
+    groups: [
+      { icon: 'household', title: k('Битови ключове', 'Бытовые ключи', 'Household keys'), parts: [
+        { items: [
+          k('Едностранен секретен ключ', 'Односторонний ключ', 'Single-sided key'),
+          k('Двустранен секретен ключ', 'Двусторонний ключ', 'Double-sided key'),
+          k('Кръстат ключ', 'Крестообразный ключ', 'Cruciform key')
+        ] }
+      ] },
+      { icon: 'remote', title: k('Дистанционни управления и контрол на достъпа', 'Пульты управления и контроль доступа', 'Remote controls and access control'), parts: [
+        { items: [
+          k('Дистанционно с фиксиран код', 'Пульт с фиксированным кодом', 'Fixed-code remote control'),
+          k('Дистанционно с плаващ код', 'Пульт с динамическим кодом', 'Rolling-code remote control'),
+          k('Чип или карта за достъп, стандартен', 'Стандартный брелок или карта доступа', 'Standard access fob or card'),
+          k('Чип или карта за достъп, криптиран', 'Брелок или карта с шифрованием', 'Encrypted access fob or card')
+        ] }
+      ] },
+      { icon: 'car', title: k('Автомобилни ключове', 'Автомобильные ключи', 'Automotive keys'), parts: [
+        { num: '01', title: k('Нарязване на автомобилни ключове', 'Нарезка автомобильных ключей', 'Automotive key cutting'), items: [
+          k('Едностранен секретен ключ', 'Односторонний ключ', 'Single-sided key'),
+          k('Двустранен секретен ключ', 'Двусторонний ключ', 'Double-sided key'),
+          k('Вътрешно фрезован ключ', 'Ключ с внутренней фрезеровкой', 'Internal-milled key'),
+          k('Външно фрезован ключ', 'Ключ с наружной фрезеровкой', 'External-milled key'),
+          k('Нарязване на ключ по код', 'Нарезка ключа по коду', 'Key cutting by code')
+        ] },
+        { num: '02', title: k('Изработка на автомобилни ключове', 'Изготовление автоключей', 'Automotive key duplication'), items: [
+          k('Ключ без транспондер', 'Ключ без транспондера', 'Non-transponder key'),
+          k('Ключ с транспондер', 'Ключ с транспондером', 'Transponder key'),
+          k('Ключ с транспондер, криптиран', 'Ключ с шифрованным транспондером', 'Encrypted transponder key'),
+          k('Ключ с дистанционно и транспондер', 'Ключ с пультом и транспондером', 'Remote key with transponder'),
+          k('Безконтактен ключ', 'Бесконтактный ключ', 'Keyless proximity key')
+        ] },
+        { num: '03', title: k('Ремонт и поддръжка', 'Ремонт и обслуживание', 'Repairs and maintenance'), items: [
+          k('Смяна на батерия', 'Замена батарейки', 'Battery replacement'),
+          k('Смяна на корпус', 'Замена корпуса', 'Key shell replacement'),
+          k('Смяна на перо', 'Замена лезвия ключа', 'Key blade replacement'),
+          k('Смяна на транспондер', 'Замена транспондера', 'Transponder replacement')
+        ] },
+        { num: '04', title: k('Аварийни автомобилни услуги', 'Аварийные автоуслуги', 'Emergency automotive services'), items: [
+          k('Отключване на автомобил', 'Вскрытие автомобиля', 'Vehicle lockout assistance'),
+          k('Отключване на багажник', 'Вскрытие багажника', 'Trunk lockout assistance'),
+          k('Изваждане на счупен ключ', 'Извлечение сломанного ключа', 'Broken key extraction')
+        ] }
+      ] }
+    ]
+  };
+
+  window.KA = { tr: tr, applyLang: applyLang, services: SERVICES, locksmith: LOCKSMITH, get lang() { return LANG; } };
   window.KA_LANG = 'bg';
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
