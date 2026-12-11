@@ -132,6 +132,7 @@
     'Тъмно Сив': { ru: 'Тёмно-серый', en: 'Dark grey' },
     'Германия': { ru: 'Германия', en: 'Germany' },
     'Канада': { ru: 'Канада', en: 'Canada' },
+    'Бял': { ru: 'Белый', en: 'White' },
     'Лупи': { ru: 'Линзованные', en: 'Projector' },
     'Киа': { ru: 'Kia', en: 'Kia' },
     'България': { ru: 'Болгария', en: 'Bulgaria' },
@@ -329,48 +330,44 @@
 
   const k = (bg, ru, en) => ({ bg, ru, en });
   const LOCKSMITH = {
-    note: k('Всички услуги се извършват след проверка на собственост.', 'Все услуги оказываются после проверки права собственности.', 'All services are performed after verification of ownership.'),
+    importantTitle: k('Важно', 'Важно', 'Important'),
+    notes: [
+      k('Цената се определя според вида ключ и автомобил и се договаря след оглед.', 'Стоимость зависит от типа ключа и автомобиля. Окончательную цену согласуем с клиентом после осмотра.', 'The price depends on the type of key and vehicle. We agree on the price with you after inspection.'),
+      k('Всички услуги се извършват след проверка на собственост.', 'Все услуги оказываются после проверки права собственности.', 'We verify ownership before carrying out any work.'),
+      k('Препоръчително е клиентът да представи ключ, чип или дистанционно в оригинал.', 'По возможности принесите оригинальный ключ, брелок доступа или пульт.', 'Please bring the original key, access fob or remote if possible.'),
+      k('Купенов Ауто ЕООД не носи отговорност за изработен ключ или дистанционно по дубликат.', 'Компания «Купенов Ауто» ЕООД не несёт ответственности за ключ или пульт, изготовленный по дубликату.', 'Kupenov Auto EOOD accepts no liability for keys or remotes made from a duplicate.')
+    ],
     groups: [
-      { icon: 'household', title: k('Битови ключове', 'Бытовые ключи', 'Household keys'), parts: [
+      { icon: 'household', title: k('Битови ключове', 'Бытовые ключи', 'House keys'), parts: [
         { items: [
-          k('Едностранен секретен ключ', 'Односторонний ключ', 'Single-sided key'),
-          k('Двустранен секретен ключ', 'Двусторонний ключ', 'Double-sided key'),
-          k('Кръстат ключ', 'Крестообразный ключ', 'Cruciform key')
+          k('Ключ секретен', 'Ключ для цилиндрового замка', 'Cylinder lock key'),
+          k('Ключ кръстат', 'Крестообразный ключ', 'Cruciform key')
         ] }
       ] },
-      { icon: 'remote', title: k('Дистанционни управления и контрол на достъпа', 'Пульты управления и контроль доступа', 'Remote controls and access control'), parts: [
+      { icon: 'remote', title: k('Дистанционни управления и контрол на достъпа', 'Пульты дистанционного управления и контроль доступа', 'Remote controls and access control'), parts: [
         { items: [
-          k('Дистанционно с фиксиран код', 'Пульт с фиксированным кодом', 'Fixed-code remote control'),
-          k('Дистанционно с плаващ код', 'Пульт с динамическим кодом', 'Rolling-code remote control'),
-          k('Чип или карта за достъп, стандартен', 'Стандартный брелок или карта доступа', 'Standard access fob or card'),
-          k('Чип или карта за достъп, криптиран', 'Брелок или карта с шифрованием', 'Encrypted access fob or card')
+          k('Дистанционно с фиксиран / плаващ код', 'Пульт с фиксированным или динамическим кодом', 'Fixed-code or rolling-code remote'),
+          k('Карта или чип стандартен / криптиран', 'Карта или брелок доступа с шифрованием или без него', 'Standard or encrypted access card or fob')
         ] }
       ] },
-      { icon: 'car', title: k('Автомобилни ключове', 'Автомобильные ключи', 'Automotive keys'), parts: [
-        { num: '01', title: k('Нарязване на автомобилни ключове', 'Нарезка автомобильных ключей', 'Automotive key cutting'), items: [
-          k('Едностранен секретен ключ', 'Односторонний ключ', 'Single-sided key'),
-          k('Двустранен секретен ключ', 'Двусторонний ключ', 'Double-sided key'),
-          k('Вътрешно фрезован ключ', 'Ключ с внутренней фрезеровкой', 'Internal-milled key'),
-          k('Външно фрезован ключ', 'Ключ с наружной фрезеровкой', 'External-milled key'),
-          k('Нарязване на ключ по код', 'Нарезка ключа по коду', 'Key cutting by code')
-        ] },
-        { num: '02', title: k('Изработка на автомобилни ключове', 'Изготовление автоключей', 'Automotive key duplication'), items: [
-          k('Ключ без транспондер', 'Ключ без транспондера', 'Non-transponder key'),
-          k('Ключ с транспондер', 'Ключ с транспондером', 'Transponder key'),
-          k('Ключ с транспондер, криптиран', 'Ключ с шифрованным транспондером', 'Encrypted transponder key'),
+      { icon: 'car', title: k('Автомобилни ключове', 'Автомобильные ключи', 'Car keys'), parts: [
+        { num: '01', title: k('Изработка', 'Изготовление ключей', 'Key cutting and programming'), items: [
+          k('Ключ без транспондер', 'Ключ без транспондера', 'Key without a transponder'),
+          k('Ключ със стандартен транспондер', 'Ключ со стандартным транспондером', 'Standard transponder key'),
+          k('Ключ с криптиран транспондер', 'Ключ с шифрованным транспондером', 'Encrypted transponder key'),
           k('Ключ с дистанционно и транспондер', 'Ключ с пультом и транспондером', 'Remote key with transponder'),
-          k('Безконтактен ключ', 'Бесконтактный ключ', 'Keyless proximity key')
+          k('Ключ безконтактен', 'Бесконтактный ключ', 'Smart key')
         ] },
-        { num: '03', title: k('Ремонт и поддръжка', 'Ремонт и обслуживание', 'Repairs and maintenance'), items: [
+        { num: '02', title: k('Ремонт', 'Ремонт ключей', 'Key repairs'), items: [
           k('Смяна на батерия', 'Замена батарейки', 'Battery replacement'),
-          k('Смяна на корпус', 'Замена корпуса', 'Key shell replacement'),
           k('Смяна на перо', 'Замена лезвия ключа', 'Key blade replacement'),
-          k('Смяна на транспондер', 'Замена транспондера', 'Transponder replacement')
+          k('Смяна на транспондер', 'Замена транспондера', 'Transponder replacement'),
+          k('Смяна на корпус', 'Замена корпуса', 'Key shell replacement')
         ] },
-        { num: '04', title: k('Аварийни автомобилни услуги', 'Аварийные автоуслуги', 'Emergency automotive services'), items: [
-          k('Отключване на автомобил', 'Вскрытие автомобиля', 'Vehicle lockout assistance'),
-          k('Отключване на багажник', 'Вскрытие багажника', 'Trunk lockout assistance'),
-          k('Изваждане на счупен ключ', 'Извлечение сломанного ключа', 'Broken key extraction')
+        { num: '03', title: k('Аварийни автомобилни услуги', 'Экстренная помощь автомобилистам', 'Emergency car locksmith services'), items: [
+          k('Отключване на автомобил или багажник', 'Вскрытие автомобиля или багажника', 'Car or boot unlocking'),
+          k('Всички ключове загубени', 'Изготовление ключа при утере всех ключей', 'Key replacement when all keys are lost'),
+          k('Изваждане на счупен ключ', 'Извлечение обломка ключа из замка', 'Broken key extraction')
         ] }
       ] }
     ]

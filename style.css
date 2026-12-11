@@ -298,6 +298,14 @@ nav.scrolled {
   color: var(--grey);
   line-height: 1.6;
 }
+.lock-modal-note-title {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.lock-modal-note p + p { margin-top: 6px; }
 
 
 /* ── DIVIDER ── */

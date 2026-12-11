@@ -85,7 +85,9 @@
       background: var(--gold);
     }
     .pl-foot { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--gold); text-align: center; }
-    .pl-note { font-size: 13px; color: var(--grey); line-height: 1.7; margin-bottom: 28px; }
+    .pl-note { font-size: 13px; color: var(--grey); line-height: 1.7; margin: 0 auto 28px; max-width: 760px; }
+    .pl-note-title { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .pl-note p + p { margin-top: 6px; }
     .pl-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
     .pl-actions .contact-cta { align-self: auto; min-width: 240px; text-align: center; }
     @media (max-width: 768px) {
@@ -138,7 +140,7 @@
     <div class="pl-grid" id="plGrid"></div>
 
     <div class="pl-foot">
-      <p class="pl-note" id="plNote"></p>
+      <div class="pl-note" id="plNote"></div>
       <div class="pl-actions">
         <button class="contact-cta" onclick="openContactModal()">Свържи се</button>
         <a class="contact-cta pl-pdf" id="plPdf" href="pricelist/kupenov-auto-price-list-bg.pdf" target="_blank" rel="noopener">Изтегли PDF</a>
@@ -197,7 +199,7 @@
             '<div class="pl-card-head"><img src="images/locksmith/' + g.icon + '.png" alt=""><h2 class="pl-card-title">' + esc(t(g.title)) + '</h2></div>' +
             body + '</section>';
         }).join('');
-        document.getElementById('plNote').textContent = t(L.note);
+        document.getElementById('plNote').innerHTML = '<div class="pl-note-title">' + esc(t(L.importantTitle)) + '</div>' + L.notes.map(n => '<p>' + esc(t(n)) + '</p>').join('');
         document.getElementById('plPdf').href = 'pricelist/kupenov-auto-price-list-' + lang + '.pdf';
       }
       document.addEventListener('ka:lang', render);

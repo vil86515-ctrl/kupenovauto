@@ -96,6 +96,21 @@
   <section class="cars-section">
     <div class="cars-grid">
 
+      <div class="car-card" data-class="everyday" data-year="202501" onclick="window.location.href='mazda-cx30.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/mazda_cx30/1.jpg" alt="Mazda CX-30">
+        </div>
+        <div class="car-info">
+          <div class="car-info-main">
+            <h2>Mazda CX-30</h2>
+          </div>
+          <div class="car-tags">
+            <span class="tag-available">Налично</span>
+            <span class="tag-class">Ежедневен</span>
+          </div>
+        </div>
+      </div>
+
       <div class="car-card" data-class="everyday" data-year="202307" onclick="window.location.href='kia-sportage.html'" style="cursor:pointer;">
         <div class="car-img-wrap">
           <img src="images/kia_sportage/1.jpg" alt="Kia Sportage">
@@ -573,7 +588,7 @@
         if (p.title) html += '<div class="lock-modal-sub">' + (p.num ? '<span>' + p.num + '</span>' : '') + escHtml(t(p.title)) + '</div>';
         html += '<ul class="lock-modal-list">' + p.items.map(it => '<li>' + escHtml(t(it)) + '</li>').join('') + '</ul>';
       });
-      html += '<p class="lock-modal-note">' + escHtml(t(L.note)) + '</p>';
+      html += '<div class="lock-modal-note"><div class="lock-modal-note-title">' + escHtml(t(L.importantTitle)) + '</div>' + L.notes.map(n => '<p>' + escHtml(t(n)) + '</p>').join('') + '</div>';
       document.getElementById('lockModalBody').innerHTML = html;
       document.getElementById('lockModal').classList.add('open');
       document.body.style.overflow = 'hidden';
