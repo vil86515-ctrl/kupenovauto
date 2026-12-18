@@ -187,7 +187,7 @@ nav.scrolled {
 /* ── SECTION NAV ── */
 .section-nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   padding: 0 60px;
   scroll-margin-top: 110px;
@@ -846,6 +846,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   .divider::before, .divider::after { min-width: 22px; }
   .divider span { font-size: 20px; letter-spacing: 0.1em; }
   .section-nav { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px; }
+  .section-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .section-nav-btn { padding: 28px 12px; gap: 14px; }
   .section-nav-icon img { height: 64px; }
   .section-nav-title { font-size: 17px; }
