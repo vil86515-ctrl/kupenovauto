@@ -735,89 +735,6 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   white-space: pre-line;
 }
 
-/* ── MERCH ── */
-.merch-section { padding: 0 60px 100px; }
-.merch-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-}
-.merch-main {
-  aspect-ratio: 1;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  background: #141414;
-}
-.merch-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.merch-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-}
-.merch-thumb {
-  position: relative;
-  aspect-ratio: 1;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-.merch-thumb img {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.merch-thumb.active, .merch-thumb:hover { border-color: var(--gold); }
-.merch-info { display: flex; flex-direction: column; gap: 16px; }
-.merch-badge {
-  display: inline-block;
-  align-self: flex-start;
-  background: rgba(201,168,76,0.12);
-  border: 1px solid rgba(201,168,76,0.3);
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 4px 12px;
-}
-.merch-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
-.merch-name span { color: var(--gold); }
-.merch-desc { font-size: 14px; color: var(--grey); line-height: 1.8; }
-.merch-specs { border-top: 1px solid var(--border); padding-top: 16px; }
-.merch-specs-title {
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-.merch-cta {
-  align-self: flex-start;
-  margin-top: 4px;
-  background: none;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-family: 'Jost', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 14px 32px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-.merch-cta:hover { background: var(--gold); color: var(--black); }
-
 /* ── ANIMATIONS ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
@@ -864,8 +781,6 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   .locksmith-actions .contact-cta { align-self: stretch; min-width: 0; }
   .lock-modal-title { font-size: 24px; }
   .service-title { font-size: 16px; }
-  .merch-section { padding: 0 16px 80px; }
-  .merch-grid { grid-template-columns: 1fr; gap: 28px; }
   .service-modal { padding: 36px 26px; }
   .service-modal-title { font-size: 24px; }
   .contact-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
