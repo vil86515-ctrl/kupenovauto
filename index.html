@@ -37,7 +37,7 @@
     <div class="hero-line"></div>
     <img class="hero-logo" src="images/logo.png" alt="Kupenov Auto">
     <h1>KUPENOV <span>AUTO</span></h1>
-    <p>Driven by excellence</p>
+    <p data-i18n>Търговия с автомобили и денонощен ключар</p>
     <div class="hero-scroll" data-i18n>Натисни</div>
   </section>
 
@@ -71,6 +71,8 @@
       <div class="filter-menu filter-menu--single" id="sortMenu" role="menu">
         <button class="filter-option" data-sort="year-asc" role="menuitemradio">↑ Възходяща година</button>
         <button class="filter-option" data-sort="year-desc" role="menuitemradio">↓ Низходяща година</button>
+        <button class="filter-option" data-sort="km-asc" role="menuitemradio">↑ Възходящ пробег</button>
+        <button class="filter-option" data-sort="km-desc" role="menuitemradio">↓ Низходящ пробег</button>
       </div>
     </div>
     <div class="filter-dropdown" id="filterDropdown">
@@ -92,182 +94,22 @@
   <section class="cars-section">
     <div class="cars-grid">
 
-      <div class="car-card" data-class="everyday" data-year="201508" onclick="window.location.href='mitsubishi-outlander.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/mitsubishi_outlander/1.jpg" alt="Mitsubishi Outlander">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>Mitsubishi Outlander</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="everyday" data-year="202501" onclick="window.location.href='mazda-cx30.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/mazda_cx30/1.jpg" alt="Mazda CX-30">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>Mazda CX-30</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="everyday" data-year="202307" onclick="window.location.href='kia-sportage.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/kia_sportage/1.jpg" alt="Kia Sportage">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>Kia Sportage</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="luxury" data-year="201508" onclick="window.location.href='cadillac-ats.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/cadillac_ats/1.jpg" alt="Cadillac ATS">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>Cadillac ATS</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Луксозен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="luxury" data-year="201503" onclick="window.location.href='bmw-x5.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_x5/1.jpg" alt="BMW X5">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW X5</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Луксозен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="luxury" data-year="202407" onclick="window.location.href='bmw-x2-m35i.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_x2_m35i/1.jpg" alt="BMW X2 M35i">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW X2 M35i</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Луксозен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="luxury" data-year="202508" onclick="window.location.href='bmw-330d.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_330d/1.jpg" alt="BMW 330d xDrive">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW 330d</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Луксозен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="luxury" data-year="202207" onclick="window.location.href='bmw-330e.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_330e/1.jpg" alt="BMW 330e">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW 330e</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Луксозен</span>
-          </div>
-        </div>
-      </div>
-
       <div class="car-card" data-class="sport" data-year="201801" onclick="window.location.href='audi-a5.html'" style="cursor:pointer;">
         <div class="car-img-wrap">
           <img src="images/audi_a5/1.jpg" alt="Audi A5">
         </div>
         <div class="car-info">
-          <div class="car-info-main">
+          <div class="car-info-top">
             <h2>Audi A5</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Спортен</span>
+            </div>
           </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Спортен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="everyday" data-year="202402" onclick="window.location.href='bmw-318d.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_318d/1.jpg" alt="BMW 318d Touring">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW 318d</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="everyday" data-year="200711" onclick="window.location.href='bmw-530d.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_530d/1.jpg" alt="BMW 530d Touring">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW 530d</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-card" data-class="everyday" data-year="200901" onclick="window.location.href='bmw-325ix.html'" style="cursor:pointer;">
-        <div class="car-img-wrap">
-          <img src="images/bmw_e91/1.jpg" alt="BMW 325i Touring">
-        </div>
-        <div class="car-info">
-          <div class="car-info-main">
-            <h2>BMW 325iX</h2>
-          </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>01.2018</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>213 643 км</span></div>
           </div>
         </div>
       </div>
@@ -277,12 +119,237 @@
           <img src="images/audi_a6/1.jpg" alt="Audi A6 Allroad">
         </div>
         <div class="car-info">
-          <div class="car-info-main">
+          <div class="car-info-top">
             <h2>Audi A6 Allroad</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
           </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>02.2006</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>334 490 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="everyday" data-year="202402" onclick="window.location.href='bmw-318d.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_318d/1.jpg" alt="BMW 318d Touring">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 318d</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Хибрид</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>02.2024</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>59 900 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="everyday" data-year="200901" onclick="window.location.href='bmw-325ix.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_e91/1.jpg" alt="BMW 325i Touring">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 325iX</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Бензин</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>01.2009</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>288 645 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="luxury" data-year="202508" onclick="window.location.href='bmw-330d.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_330d/1.jpg" alt="BMW 330d xDrive">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 330d</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Луксозен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Хибрид</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>08.2025</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>8 800 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="luxury" data-year="202207" onclick="window.location.href='bmw-330e.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_330e/1.jpg" alt="BMW 330e">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 330e</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Луксозен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Хибрид</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>07.2022</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>13 800 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="everyday" data-year="200711" onclick="window.location.href='bmw-530d.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_530d/1.jpg" alt="BMW 530d Touring">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 530d</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>11.2007</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>319 000 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="luxury" data-year="202407" onclick="window.location.href='bmw-x2-m35i.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_x2_m35i/1.jpg" alt="BMW X2 M35i">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW X2 M35i</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Луксозен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Хибрид</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>07.2024</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>60 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="luxury" data-year="201503" onclick="window.location.href='bmw-x5.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_x5/1.jpg" alt="BMW X5">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW X5</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Луксозен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>03.2015</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>221 872 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="luxury" data-year="201508" onclick="window.location.href='cadillac-ats.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/cadillac_ats/1.jpg" alt="Cadillac ATS">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>Cadillac ATS</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Луксозен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Бензин</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>08.2015</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>79 042 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="everyday" data-year="202307" onclick="window.location.href='kia-sportage.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/kia_sportage/1.jpg" alt="Kia Sportage">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>Kia Sportage</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Бензин</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>07.2023</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>39 956 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="everyday" data-year="202501" onclick="window.location.href='mazda-cx30.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/mazda_cx30/1.jpg" alt="Mazda CX-30">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>Mazda CX-30</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Бензин</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>01.2025</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>25 840 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card" data-class="everyday" data-year="201508" onclick="window.location.href='mitsubishi-outlander.html'" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/mitsubishi_outlander/1.jpg" alt="Mitsubishi Outlander">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>Mitsubishi Outlander</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>08.2015</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>177 060 км</span></div>
           </div>
         </div>
       </div>
@@ -292,15 +359,21 @@
           <img src="images/opel_astra/1.jpg" alt="Opel Astra">
         </div>
         <div class="car-info">
-          <div class="car-info-main">
+          <div class="car-info-top">
             <h2>Opel Astra</h2>
+            <div class="car-tags">
+              <span class="tag-available">Налично</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
           </div>
-          <div class="car-tags">
-            <span class="tag-available">Налично</span>
-            <span class="tag-class">Ежедневен</span>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>12.2002</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>375 000 км</span></div>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -308,6 +381,11 @@
   <div class="divider" id="locksmith"><span>Ключарски услуги 24/7</span></div>
   <section class="locksmith-section">
     <div class="services-grid locksmith-grid">
+
+      <button class="service-btn" onclick="openLock(2)">
+        <span class="service-icon"><img src="images/locksmith/car.png" alt=""></span>
+        <span class="service-title">Автомобилни ключове</span>
+      </button>
 
       <button class="service-btn" onclick="openLock(0)">
         <span class="service-icon"><img src="images/locksmith/household.png" alt=""></span>
@@ -319,15 +397,6 @@
         <span class="service-title">Дистанционни управления и контрол на достъпа</span>
       </button>
 
-      <button class="service-btn" onclick="openLock(2)">
-        <span class="service-icon"><img src="images/locksmith/car.png" alt=""></span>
-        <span class="service-title">Автомобилни ключове</span>
-      </button>
-
-    </div>
-    <div class="locksmith-actions">
-      <button class="contact-cta" onclick="openContactModal()">Свържи се</button>
-      <a class="contact-cta" href="pricelist.html">Ценова листа</a>
     </div>
   </section>
 
@@ -410,7 +479,7 @@
   <section class="contact-section" id="contact">
     <div class="contact-left">
       <h2 data-i18n-html="contact-title">Свържете се<br>с <span>нас</span></h2>
-      <p data-i18n-html="contact-sub">За въпроси, огледи или допълнителна информация — не се колебайте да се свържете с нас.</p>
+      <p data-i18n-html="contact-sub">За въпроси, огледи или допълнителна информация — не се колебайте да се свържете с нас.<br>Може да ни пишете и във <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
     <div class="contact-right">
       <a href="tel:+359889017810" class="contact-item" style="text-decoration:none; display:flex; align-items:center; gap:16px; padding:20px 24px; border:1px solid var(--border); transition:border-color 0.2s; cursor:pointer;">
@@ -440,7 +509,11 @@
   <script>
     (function () {
       const grid = document.querySelector('.cars-grid');
-      const cards = Array.from(document.querySelectorAll('.car-card[data-class]'));
+      // Default order: alphabetical by brand and model (new cars fall into place on their own)
+      const carName = c => c.querySelector('h2').textContent.trim();
+      const cards = Array.from(document.querySelectorAll('.car-card[data-class]'))
+        .sort((a, b) => carName(a).localeCompare(carName(b), 'en', { numeric: true, sensitivity: 'base' }));
+      cards.forEach(c => grid.appendChild(c));
 
       const dropdowns = Array.from(document.querySelectorAll('.filter-dropdown'));
       function closeAll() {
@@ -503,10 +576,14 @@
       const sortOptions = Array.from(document.querySelectorAll('#sortMenu .filter-option'));
       const sortLabel = document.getElementById('sortBtnLabel');
 
+      // Mileage comes from the card's own km field, so new cars need no extra attribute
+      const km = c => parseInt((c.querySelector('.car-stat:last-child span') || {}).textContent.replace(/\D/g, ''), 10) || 0;
       function applySort(mode) {
         const sorted = [...cards];
         if (mode === 'year-desc') sorted.sort((a, b) => b.dataset.year - a.dataset.year);
         else if (mode === 'year-asc') sorted.sort((a, b) => a.dataset.year - b.dataset.year);
+        else if (mode === 'km-asc') sorted.sort((a, b) => km(a) - km(b));
+        else if (mode === 'km-desc') sorted.sort((a, b) => km(b) - km(a));
         sorted.forEach(c => grid.appendChild(c));
       }
 

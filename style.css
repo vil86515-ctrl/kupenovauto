@@ -334,7 +334,7 @@ nav.scrolled {
 .cars-section { padding: 0 60px 100px; }
 .cars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, calc((100% - 24px) / 2)), 1fr));
   gap: 24px;
 }
 
@@ -381,20 +381,20 @@ nav.scrolled {
   padding: 4px 12px;
   z-index: 2;
 }
-.car-info {
-  padding: 24px 28px 28px;
+.car-info { padding: 22px 24px 26px; }
+.car-info-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
-.car-info-main { min-width: 0; }
 .car-info h2 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 28px;
   font-weight: 600;
   letter-spacing: 0.05em;
-  margin-bottom: 6px;
+  line-height: 1.1;
+  min-width: 0;
 }
 .car-price {
   font-size: 22px;
@@ -404,10 +404,37 @@ nav.scrolled {
 }
 .car-tags {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
   gap: 8px;
   flex-shrink: 0;
+}
+.car-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+.car-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 0;
+  text-align: center;
+}
+.car-stat svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.car-stat span {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  white-space: nowrap;
 }
 .tag-available {
   background: var(--gold);
@@ -417,8 +444,7 @@ nav.scrolled {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  width: 104px;
-  padding: 4px 0;
+  padding: 4px 12px;
   text-align: center;
   white-space: nowrap;
 }
@@ -429,8 +455,7 @@ nav.scrolled {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  width: 104px;
-  padding: 4px 0;
+  padding: 4px 12px;
   text-align: center;
   white-space: nowrap;
 }
@@ -581,7 +606,7 @@ nav.scrolled {
   margin-bottom: 16px;
 }
 .contact-left h2 span { color: var(--gold); }
-.contact-left p { color: var(--grey); font-size: 14px; line-height: 1.7; max-width: 380px; }
+.contact-left p { color: var(--grey); font-size: 14px; line-height: 1.7; max-width: 420px; }
 .contact-right { display: flex; flex-direction: column; gap: 20px; }
 .contact-item {
   display: flex;
@@ -592,6 +617,13 @@ nav.scrolled {
   transition: border-color 0.2s;
 }
 .contact-item:hover { border-color: var(--gold); }
+.chat-inline {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201,168,76,0.35);
+  transition: border-color 0.2s;
+}
+.chat-inline:hover { border-color: var(--gold); }
 .contact-icon { font-size: 20px; min-width: 24px; text-align: center; }
 .contact-item a {
   color: var(--white);
@@ -772,7 +804,16 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   .filter-dropdown { width: 100%; }
   .filter-dropdown-btn { width: 100%; min-width: 0; }
   .cars-section { padding: 0 16px 80px; }
-  .cars-grid { grid-template-columns: 1fr; }
+  .cars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .car-info { padding: 12px 10px 14px; }
+  .car-info-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .car-info h2 { font-size: 18px; letter-spacing: 0.02em; }
+  .car-tags { gap: 4px; flex-wrap: wrap; }
+  .tag-available, .tag-class { font-size: 8px; letter-spacing: 0.08em; padding: 3px 6px; }
+  .car-stats { grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
+  .car-stat { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 0; text-align: left; }
+  .car-stat svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .car-stat span { font-size: 12px; letter-spacing: 0.02em; }
   .services-section { padding: 0 16px 80px; }
   .services-grid { grid-template-columns: 1fr; gap: 10px; }
   .service-btn { padding: 22px 18px; gap: 16px; }

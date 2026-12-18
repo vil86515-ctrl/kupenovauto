@@ -20,6 +20,7 @@
     'Налични автомобили': { ru: 'Доступные автомобили', en: 'Available Vehicles' },
     'Услуги': { ru: 'Услуги', en: 'Services' },
     'Натисни': { ru: 'Нажмите', en: 'Click' },
+    'Търговия с автомобили и денонощен ключар': { ru: 'Продажа автомобилей и мастер по ключам 24/7', en: 'Car sales and 24/7 locksmith' },
     'Внос от чужбина по запитване': { ru: 'Импорт из-за рубежа по запросу', en: 'Import from abroad on request' },
     'Доверен сервиз и резервни части': { ru: 'Проверенный сервис и запчасти', en: 'Trusted service and spare parts' },
     'Застрахователен брокер': { ru: 'Страховой брокер', en: 'Insurance broker' },
@@ -51,6 +52,8 @@
     'По подразбиране': { ru: 'По умолчанию', en: 'Default' },
     '↑ Възходяща година': { ru: '↑ Возрастание года', en: '↑ Year ascending' },
     '↓ Низходяща година': { ru: '↓ Убывание года', en: '↓ Year descending' },
+    '↑ Възходящ пробег': { ru: '↑ Возрастание пробега', en: '↑ Mileage ascending' },
+    '↓ Низходящ пробег': { ru: '↓ Убывание пробега', en: '↓ Mileage descending' },
     /* service titles */
     'Внос на автомобил по поръчка': { ru: 'Импорт автомобиля под заказ', en: 'Custom vehicle import' },
     'Изкупуване на стария Ви автомобил': { ru: 'Выкуп вашего автомобиля', en: 'Buying your old vehicle' },
@@ -110,6 +113,7 @@
     'Не': { ru: 'Нет', en: 'No' },
     'Бензин': { ru: 'Бензин', en: 'Petrol' },
     'Дизел': { ru: 'Дизель', en: 'Diesel' },
+    'Хибрид': { ru: 'Гибрид', en: 'Hybrid' },
     'Бензин + Електричество': { ru: 'Бензин + электричество', en: 'Petrol + Electric' },
     'Дизел + Електричество': { ru: 'Дизель + электричество', en: 'Diesel + Electric' },
     'Бензин + Газ': { ru: 'Бензин + газ', en: 'Petrol + LPG' },
@@ -183,9 +187,9 @@
       en: 'Get in<br><span>touch</span>'
     },
     'contact-sub': {
-      bg: 'За въпроси, огледи или допълнителна информация — не се колебайте да се свържете с нас.',
-      ru: 'Не стесняйтесь связаться с нами. По вопросам, осмотрам или дополнительной информации.',
-      en: 'For questions, viewings, or additional information — don’t hesitate to contact us.'
+      bg: 'За въпроси, огледи или допълнителна информация — не се колебайте да се свържете с нас.<br>Може да ни пишете и във <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.',
+      ru: 'Не стесняйтесь связаться с нами. По вопросам, осмотрам или дополнительной информации.<br>Также можно написать нам в <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.',
+      en: 'For questions, viewings, or additional information — don’t hesitate to contact us.<br>You can also message us on <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> or <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.'
     },
     'pen-title': {
       bg: 'Черен <span>Химикал</span>',
@@ -244,6 +248,7 @@
     if ((u = s.match(/^(.+?)\s*сек\.?$/))) return lang === 'en' ? u[1].trim() + ' sec' : s;
     if ((u = s.match(/^([\d\s.]+)\s*к\.\s*с\.?$/))) return u[1].trim() + (lang === 'en' ? ' hp' : ' л.с.');
     if ((u = s.match(/^([\d\s]+)\s*см³$/))) return lang === 'en' ? u[1].trim() + ' cc' : s;
+    if ((u = s.match(/^([\d\s]+)\s*км$/))) return lang === 'en' ? u[1].trim() + ' km' : s;
     return s;
   }
 
