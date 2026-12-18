@@ -395,6 +395,10 @@ nav.scrolled {
   letter-spacing: 0.05em;
   line-height: 1.1;
   min-width: 0;
+  /* Always two lines tall, so the stats line up in every card */
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
 }
 .car-price {
   font-size: 22px;
