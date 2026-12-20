@@ -128,12 +128,12 @@ Body по подразбиране: `Jost`, `font-weight: 300`, цвят `--whit
 
 - Секции: `padding: 0 60px 100px` (десктоп) → `0 16px 80px` (≤768px).
 - `.divider` (заглавие между секции): марж `70px 0 50px`, падинг `0 60px`.
-- Ред на секциите в началната: hero → `.section-nav` (3 бутона) → Автомобили на склад (`#stock`) → Денонощен ключар (`#locksmith`) → Услуги в автомобилния бранш (`#services`) → контакти (`#contact`). Котвите имат `scroll-margin-top: 110px` заради фиксираната навигация.
+- Ред на секциите в началната: hero → `.section-nav` (3 бутона) → Налични автомобили (`#stock`) → Мобилен автоключар (`#locksmith`) → Автомобилна дейност (`#services`) → контакти (`#contact`). Котвите имат `scroll-margin-top: 110px` заради фиксираната навигация.
 - Nav: `position: fixed`, падинг `20px 60px`, градиентен фон; лого височина 48px;
   при скрол `nav.scrolled` — плътен фон + долна рамка.
 - Grid коли: `repeat(auto-fill, minmax(380px, 1fr))`, gap 24px → 1 колона (≤768px).
 - Grid услуги: 4 колони → 2 (≤1100px) → 1 (≤768px), gap 14px. `.service-btn` е ред: иконка в кутия 84×56px (`object-fit: contain`) вляво, заглавие вдясно (ляво подравнено).
-- Денонощен ключар (`#locksmith`): `.services-grid.locksmith-grid` с 3 `.service-btn` (Автомобилни ключове · Битови ключове · Дистанционни управления и контрол на достъпа; иконки `images/locksmith/*.png`), 3 колони → 1 (≤768px). Клик → `openLock(i)` отваря `#lockModal` със списъка от `KA.locksmith` (i18n.js; групи с номерирани подзаглавия `.lock-modal-sub`, златни точки, бележка за проверка на собственост). Без бутони отдолу. Страницата `pricelist.html` (вече без линк от началната; генерира се от `KA.locksmith` на 3-те езика, карти `.pl-card`, „Свържи се" + „Изтегли PDF" → `pricelist/kupenov-auto-price-list-<lang>.pdf`). Дълги модали скролват вътре (`max-height: calc(100vh - 48px)`).
+- Мобилен автоключар (`#locksmith`): `.services-grid.locksmith-grid` с 3 `.service-btn` (Автомобилни ключове · Битови ключове · Дистанционни управления и контрол на достъпа; иконки `images/locksmith/*.png`), 3 колони → 1 (≤768px). Клик → `openLock(i)` отваря `#lockModal` със списъка от `KA.locksmith` (i18n.js; групи с номерирани подзаглавия `.lock-modal-sub`, златни точки, бележка за проверка на собственост). Без бутони отдолу. Страницата `pricelist.html` (вече без линк от началната; генерира се от `KA.locksmith` на 3-те езика, карти `.pl-card`, „Свържи се" + „Изтегли PDF" → `pricelist/kupenov-auto-price-list-<lang>.pdf`). Дълги модали скролват вътре (`max-height: calc(100vh - 48px)`).
 - Footer: рамка отгоре, `24px 60px`, лого 32px (линк към `index.html`).
 
 ---
