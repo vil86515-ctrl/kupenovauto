@@ -836,3 +836,53 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
 @media (max-width: 460px) {
   .services-grid { grid-template-columns: 1fr; }
 }
+
+/* ── CAR PAGE TITLE ROW (model top-left, contact button right) ── */
+.car-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 128px 60px 32px;
+}
+.car-head .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--grey);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  transition: color 0.2s;
+}
+.car-head .back-link:hover { color: var(--gold); }
+.car-head h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+}
+.car-head h1 span { color: var(--gold); }
+.car-head .car-head-cta { align-self: flex-end; flex-shrink: 0; }
+.car-head + .carousel-section { padding-top: 0; }
+
+@media (max-width: 768px) {
+  .car-head { padding: 108px 20px 22px; }
+  .car-head h1 { font-size: 34px; }
+  .car-head .back-link { font-size: 11px; margin-bottom: 12px; }
+  /* phone: contact button sits fixed at the bottom of the screen */
+  .car-head .car-head-cta {
+    position: fixed;
+    left: 12px; right: 12px; bottom: 12px;
+    z-index: 900;
+    text-align: center;
+    padding: 16px 20px;
+    background: rgba(10,10,10,0.92);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  body:has(.car-head) footer { padding-bottom: 96px; }
+}

@@ -9,58 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    .car-hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 100vh;
-      padding-top: 88px;
-    }
-    .car-hero-img { position: relative; overflow: hidden; }
-    .car-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .car-hero-info {
-      background: var(--dark);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 60px 70px;
-      border-left: 1px solid var(--border);
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--grey);
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 40px;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: var(--gold); }
-    .car-hero-info h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 58px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .car-hero-info h1 span { color: var(--gold); }
-    .car-hero-price {
-      font-size: 36px;
-      color: var(--gold);
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      margin-bottom: 40px;
-    }
-    .hero-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
-    .hero-table tr { border-bottom: 1px solid var(--border); }
-    .hero-table tr:last-child { border-bottom: none; }
-    .hero-table td { padding: 16px 0; font-size: 16px; }
-    .hero-table td:first-child { color: var(--grey); width: 50%; }
-    .hero-table td:last-child { color: var(--white); text-align: right; font-weight: 400; }
-    .hero-table .td-gold { color: var(--gold) !important; font-weight: 500; }
     .hero-contacts { display: flex; flex-direction: column; gap: 12px; }
     .contact-row {
       display: flex;
@@ -166,10 +114,6 @@
     .val-no  { color: #f85149 !important; opacity: 0.8; }
 
     @media (max-width: 900px) {
-      .car-hero { grid-template-columns: 1fr; min-height: auto; }
-      .car-hero-img { aspect-ratio: 16/9; }
-      .car-hero-info { padding: 40px 24px; }
-      .car-hero-info h1 { font-size: 40px; }
       .specs-full-grid { grid-template-columns: 1fr; }
       .specs-full-section { padding: 60px 24px 80px; }
     }
@@ -217,23 +161,13 @@
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="car-hero">
-    <div class="car-hero-img">
-      <img src="images/bmw_x2_m35i/6.jpg" alt="BMW X2 M35i">
-    </div>
-    <div class="car-hero-info">
+  <!-- TITLE -->
+  <section class="car-head">
+    <div class="car-head-left">
       <a href="index.html" class="back-link">← Назад към всички автомобили</a>
-      <h1>BMW <span>X2 M35i</span></h1>
-      <table class="hero-table">
-        <tr><td>Модел</td><td class="td-gold">BMW X2 M35i xDrive</td></tr>
-        <tr><td>Година на производство</td><td>Юли 2024</td></tr>
-        <tr><td>Конски сили</td><td>306 к.с.</td></tr>
-        <tr><td>Гориво</td><td>Бензин + Електричество</td></tr>
-        <tr><td>Салон</td><td>Кожен</td></tr>
-      </table>
-      <button class="contact-cta" onclick="openContactModal()">Свържи се</button>
+      <h1>BMW <span>X2 M35i xDrive</span></h1>
     </div>
+    <button class="contact-cta car-head-cta" onclick="openContactModal()">Свържи се</button>
   </section>
 
   <!-- CAROUSEL -->
