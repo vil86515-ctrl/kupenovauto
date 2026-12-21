@@ -1016,3 +1016,16 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
   .list-view .car-stats { grid-template-columns: 1fr; gap: 5px; margin-top: 10px; }
   .list-view .car-stat { gap: 8px; }
 }
+
+/* LIST VIEW on wide screens: two columns (1st car left, 2nd right, ...), compact text block */
+@media (min-width: 1200px) {
+  .cars-grid.list-view { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .list-view .car-card { grid-template-columns: 46% 1fr; }
+  .list-view .car-info { padding: 20px 28px; }
+  .list-view .car-info h2 { font-size: 32px; }
+  .list-view .car-info-top { gap: 10px 14px; }
+  .list-view .tag-available, .list-view .tag-class { font-size: 12px; padding: 4px 9px; }
+  .list-view .car-stats { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  .list-view .car-stat svg { width: 26px; height: 26px; }
+  .list-view .car-stat span { font-size: 17px; }
+}
