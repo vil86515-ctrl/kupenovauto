@@ -1005,8 +1005,8 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
   .view-btn { width: 44px; height: 44px; }
   .view-btn svg { width: 18px; height: 18px; }
   .cars-grid.list-view { grid-template-columns: 1fr; gap: 10px; }
-  .list-view .car-card { grid-template-columns: 42% 1fr; }
-  .list-view .car-img-wrap { aspect-ratio: auto; height: 100%; }
+  .list-view .car-card { grid-template-columns: 46% 1fr; align-items: center; }
+  .list-view .car-img-wrap { aspect-ratio: 4/3; height: auto; align-self: center; }
   .list-view .car-info h2 { font-size: 24px; }
   .list-view .tag-available, .list-view .tag-class { font-size: 9px; padding: 3px 5px; }
   .list-view .car-stat svg { width: 20px; height: 20px; }
@@ -1028,4 +1028,16 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
   .list-view .car-stats { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
   .list-view .car-stat svg { width: 26px; height: 26px; }
   .list-view .car-stat span { font-size: 17px; }
+}
+
+/* Narrow phones: keep counter + view switch + Filters on one row without overflow */
+@media (max-width: 768px) {
+  .filter-count { flex: 1; min-width: 0; }
+}
+@media (max-width: 400px) {
+  .car-filter { gap: 8px; }
+  .filter-actions { gap: 6px; }
+  .view-btn { width: 40px; height: 42px; }
+  .filter-toggle { padding: 11px 12px; gap: 8px; letter-spacing: 0.12em; }
+  .filter-toggle svg { width: 18px; height: 18px; }
 }
