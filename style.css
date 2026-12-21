@@ -510,6 +510,13 @@ nav.scrolled {
   text-align: center;
   white-space: nowrap;
 }
+/* Expected import: same gold tag, but with diagonal gold stripes */
+.tag-available.tag-incoming {
+  background: repeating-linear-gradient(-45deg, var(--gold) 0 6px, var(--gold-light) 6px 12px);
+  border-color: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+}
 .tag-class {
   background: transparent;
   border: 1px solid var(--gold);
@@ -846,6 +853,25 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
   white-space: pre-line;
 }
 
+/* Expected-import popup */
+.incoming-modal-tag { display: inline-block; margin-bottom: 14px; }
+.incoming-modal-btn {
+  margin-top: 26px;
+  width: 100%;
+  padding: 15px 20px;
+  background: var(--gold);
+  color: var(--black);
+  border: 1px solid var(--gold);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.incoming-modal-btn:hover { background: transparent; color: var(--gold); }
+
 /* ── ANIMATIONS ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
@@ -996,9 +1022,9 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
 .list-view .tag-available, .list-view .tag-class { font-size: 14px; padding: 6px 12px; }
 .list-view .car-stat svg { width: 32px; height: 32px; }
 .list-view .car-stat span { font-size: 19px; }
-.list-view .car-info-top { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; flex-wrap: wrap; }
+.list-view .car-info-top { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; }
 .list-view .car-info h2 { min-height: 0; }
-.list-view .car-stats { grid-template-columns: repeat(3, max-content); gap: 48px; margin-top: 22px; }
+.list-view .car-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 620px; margin-top: 22px; }
 .list-view .car-stat { flex-direction: row; gap: 10px; padding: 0; text-align: left; }
 @media (max-width: 768px) {
   .filter-actions { gap: 8px; }
@@ -1015,6 +1041,16 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
   .list-view .car-info-top { flex-direction: column; align-items: flex-start; gap: 8px; }
   .list-view .car-stats { grid-template-columns: 1fr; gap: 5px; margin-top: 10px; }
   .list-view .car-stat { gap: 8px; }
+}
+
+/* LIST VIEW on tablets: smaller stats so the three equal columns fit */
+@media (min-width: 769px) and (max-width: 1050px) {
+  .list-view .car-info { padding: 20px 28px; }
+  .list-view .car-info h2 { font-size: 34px; }
+  .list-view .car-stats { grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 14px; }
+  .list-view .car-stat { gap: 7px; }
+  .list-view .car-stat svg { width: 24px; height: 24px; }
+  .list-view .car-stat span { font-size: 16px; }
 }
 
 /* LIST VIEW on wide screens: two columns (1st car left, 2nd right, ...), compact text block */

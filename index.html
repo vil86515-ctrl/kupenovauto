@@ -148,6 +148,13 @@
           <div class="filter-chips" id="fuelChips"></div>
         </div>
         <div class="filter-group">
+          <div class="filter-group-title" data-i18n>Наличност</div>
+          <div class="filter-chips" id="statusChips">
+            <button class="filter-chip" data-status-filter="available" data-i18n>Налично</button>
+            <button class="filter-chip" data-status-filter="incoming" data-i18n>Очакван внос</button>
+          </div>
+        </div>
+        <div class="filter-group">
           <div class="filter-group-title" data-i18n>Клас</div>
           <div class="filter-chips" id="classChips">
             <button class="filter-chip" data-class-filter="everyday" data-i18n>Ежедневен</button>
@@ -469,6 +476,86 @@
         </div>
       </div>
 
+      <div class="car-card car-incoming" data-class="sport" data-status="incoming" data-year="202512" onclick="openIncoming(this)" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_340i_touring/1.jpg" alt="BMW 340i Touring">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 340i Touring</h2>
+            <div class="car-tags">
+              <span class="tag-available tag-incoming">Очакван внос</span>
+              <span class="tag-class">Спортен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Бензин</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>12.2025</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>205 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card car-incoming" data-class="luxury" data-status="incoming" data-year="202505" onclick="openIncoming(this)" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_x3_30e/1.jpg" alt="BMW X3 30e">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW X3 30e</h2>
+            <div class="car-tags">
+              <span class="tag-available tag-incoming">Очакван внос</span>
+              <span class="tag-class">Луксозен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Хибрид</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>05.2025</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>950 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card car-incoming" data-class="everyday" data-status="incoming" data-year="202508" onclick="openIncoming(this)" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_x3_20d/1.jpg" alt="BMW X3 20d">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW X3 20d</h2>
+            <div class="car-tags">
+              <span class="tag-available tag-incoming">Очакван внос</span>
+              <span class="tag-class">Ежедневен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>08.2025</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>3 800 км</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card car-incoming" data-class="sport" data-status="incoming" data-year="202411" onclick="openIncoming(this)" style="cursor:pointer;">
+        <div class="car-img-wrap">
+          <img src="images/bmw_540d_touring/1.jpg" alt="BMW 540d Touring">
+        </div>
+        <div class="car-info">
+          <div class="car-info-top">
+            <h2>BMW 540d Touring</h2>
+            <div class="car-tags">
+              <span class="tag-available tag-incoming">Очакван внос</span>
+              <span class="tag-class">Спортен</span>
+            </div>
+          </div>
+          <div class="car-stats">
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span data-i18n>Дизел</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>11.2024</span></div>
+            <div class="car-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5A9 9 0 1 1 19.8 18.5"/><path d="M12 13.5l4.5-4.5"/><circle cx="12" cy="13.5" r="1.4"/><path d="M6.5 13.5H5M19 13.5h-1.5M12 6.5V5M7.1 8.6 6 7.5M16.9 8.6 18 7.5"/></svg><span data-i18n>55 000 км</span></div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -483,6 +570,19 @@
     </div>
   </div>
 
+
+  <!-- INCOMING IMPORT MODAL -->
+  <div class="service-modal-overlay" id="incomingModal" onclick="if(event.target===this)closeIncoming()">
+    <div class="service-modal">
+      <span class="service-modal-close" onclick="closeIncoming()">✕</span>
+      <div class="service-modal-icon"><img src="images/services/incoming.png" alt=""></div>
+      <span class="tag-available tag-incoming incoming-modal-tag" id="incomingTag"></span>
+      <h3 class="service-modal-title" id="incomingCar"></h3>
+      <div class="service-modal-rule"></div>
+      <p class="service-modal-text" id="incomingText"></p>
+      <button class="incoming-modal-btn" id="incomingBtn" onclick="closeIncoming(); openContactModal();"></button>
+    </div>
+  </div>
 
   <!-- SERVICE MODAL -->
   <div class="service-modal-overlay" id="serviceModal" onclick="if(event.target===this)closeService()">
@@ -555,8 +655,10 @@
       const grid = document.querySelector('.cars-grid');
       // Default order: alphabetical by brand and model (new cars fall into place on their own)
       const carName = c => c.querySelector('h2').textContent.trim();
-      const cards = Array.from(document.querySelectorAll('.car-card[data-class]'))
-        .sort((a, b) => carName(a).localeCompare(carName(b), 'en', { numeric: true, sensitivity: 'base' }));
+      const statusOf = c => c.dataset.status || 'available';
+      const lastIncoming = list => [...list.filter(c => statusOf(c) !== 'incoming'), ...list.filter(c => statusOf(c) === 'incoming')];
+      const cards = lastIncoming(Array.from(document.querySelectorAll('.car-card[data-class]'))
+        .sort((a, b) => carName(a).localeCompare(carName(b), 'en', { numeric: true, sensitivity: 'base' })));
       cards.forEach(c => grid.appendChild(c));
 
       /* ── Filters panel: sort (one choice) + class (several; none = all) ── */
@@ -565,6 +667,7 @@
       const backdrop = document.getElementById('filterBackdrop');
       const sortChips = Array.from(document.querySelectorAll('#sortChips .filter-chip'));
       const classChips = Array.from(document.querySelectorAll('#classChips .filter-chip'));
+      const statusChips = Array.from(document.querySelectorAll('#statusChips .filter-chip'));
       // Brand and fuel chips come from the cards themselves, so a new car adds its brand/fuel automatically
       const brandOf = c => carName(c).split(' ')[0];
       const fuelOf = c => { const sp = c.querySelector('.car-stat span'); return sp ? (sp.dataset.i18nBg || sp.textContent).trim() : ''; };
@@ -582,7 +685,7 @@
       }
       const brandChips = makeChips('brandChips', uniq(cards.map(brandOf)), 'brand');
       const fuelChips = makeChips('fuelChips', uniq(cards.map(fuelOf)), 'fuel');
-      const multiChips = [...brandChips, ...fuelChips, ...classChips];
+      const multiChips = [...brandChips, ...fuelChips, ...statusChips, ...classChips];
       const picked = list => list.filter(c => c.classList.contains('active'));
       const badge = document.getElementById('filterBadge');
       const countEl = document.getElementById('filterCount');
@@ -612,28 +715,33 @@
         else if (mode === 'year-asc') sorted.sort((a, b) => a.dataset.year - b.dataset.year);
         else if (mode === 'km-asc') sorted.sort((a, b) => km(a) - km(b));
         else if (mode === 'km-desc') sorted.sort((a, b) => km(b) - km(a));
-        sorted.forEach(c => grid.appendChild(c));
+        lastIncoming(sorted).forEach(c => grid.appendChild(c));
       }
 
       function update() {
         const classes = picked(classChips).map(c => c.dataset.classFilter);
         const brands = picked(brandChips).map(c => c.dataset.brand);
         const fuels = picked(fuelChips).map(c => c.dataset.fuel);
+        const statuses = picked(statusChips).map(c => c.dataset.statusFilter);
         const T = window.KA ? window.KA.tr : (x => x);
         fuelChips.forEach(c => { c.textContent = T(c.dataset.fuel, lang()); });
-        let shown = 0;
+        let shown = 0, shownIncoming = 0;
         cards.forEach(card => {
           const hide = (classes.length > 0 && !classes.includes(card.dataset.class)) ||
                        (brands.length > 0 && !brands.includes(brandOf(card))) ||
-                       (fuels.length > 0 && !fuels.includes(fuelOf(card)));
+                       (fuels.length > 0 && !fuels.includes(fuelOf(card))) ||
+                       (statuses.length > 0 && !statuses.includes(statusOf(card)));
           card.classList.toggle('hidden', hide);
-          if (!hide) shown++;
+          if (!hide) { shown++; if (statusOf(card) === 'incoming') shownIncoming++; }
         });
         const sortActive = !sortChips[0].classList.contains('active');
-        const n = classes.length + brands.length + fuels.length + (sortActive ? 1 : 0);
+        const n = classes.length + brands.length + fuels.length + statuses.length + (sortActive ? 1 : 0);
         badge.hidden = n === 0;
         badge.textContent = n;
-        countEl.textContent = shown + ' ' + carsWord(shown);
+        const avail = shown - shownIncoming;
+        const incWord = { bg: 'очаквани', ru: 'ожидаются', en: 'incoming' }[lang()];
+        countEl.textContent = (avail || !shownIncoming ? avail + ' ' + carsWord(avail) : '') +
+          (shownIncoming ? (avail ? ' · ' : '') + shownIncoming + ' ' + incWord : '');
         applyCount.textContent = '(' + shown + ')';
       }
 
@@ -682,7 +790,7 @@
       document.getElementById('serviceModal').classList.remove('open');
       document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeService(); closeContactModal(); closeLock(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeService(); closeContactModal(); closeLock(); closeIncoming(); } });
     // Locksmith services: popup with the list for the chosen group, in the current language
     function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
     function openLock(i) {
@@ -721,6 +829,22 @@
     document.addEventListener('ka:lang', renderLockInfo);
     function closeLock() { document.getElementById('lockModal').classList.remove('open'); document.body.style.overflow = ''; }
     function openContactModal() { document.getElementById('contactModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    // Expected-import cars: popup with the car's name and a contact button, in the current language
+    const INCOMING_TXT = {
+      bg: { tag: 'Очакван внос', text: 'Този автомобил е на път към нас. Свържете се с нас за повече информация.', btn: 'Свържете се' },
+      ru: { tag: 'Ожидается ввоз', text: 'Этот автомобиль уже в пути к нам. Свяжитесь с нами для подробной информации.', btn: 'Связаться' },
+      en: { tag: 'Incoming import', text: 'This car is on its way to us. Contact us for more information.', btn: 'Contact us' }
+    };
+    function openIncoming(card) {
+      const t = INCOMING_TXT[window.KA_LANG || 'bg'] || INCOMING_TXT.bg;
+      document.getElementById('incomingTag').textContent = t.tag;
+      document.getElementById('incomingCar').textContent = card.querySelector('h2').textContent;
+      document.getElementById('incomingText').textContent = t.text;
+      document.getElementById('incomingBtn').textContent = t.btn;
+      document.getElementById('incomingModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeIncoming() { document.getElementById('incomingModal').classList.remove('open'); document.body.style.overflow = ''; }
     function closeContactModal() { document.getElementById('contactModal').classList.remove('open'); document.body.style.overflow = ''; }
     // Fast animated scrolling inside the home page (nav logo, hero, section buttons)
     (function () {
