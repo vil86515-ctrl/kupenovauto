@@ -17,18 +17,18 @@
 
   const MAP = {
     /* chrome / dividers / chips */
-    'Налични автомобили': { ru: 'Автомобили в наличии', en: 'Available Cars' },
+    'Търговия с автомобили': { ru: 'Продажа автомобилей', en: 'Car Sales' },
     'Услуги': { ru: 'Услуги', en: 'Services' },
     'Натисни': { ru: 'Нажмите', en: 'Click' },
-    'Мобилен автоключар. Търговия с автомобили.': { ru: 'Выездной мастер по автоключам. Продажа автомобилей.', en: 'Mobile auto locksmith. Car sales.' },
-    'Внос от чужбина по запитване': { ru: 'Импорт из-за рубежа по запросу', en: 'Import from abroad on request' },
-    'Доверен сервиз и резервни части': { ru: 'Проверенный сервис и запчасти', en: 'Trusted service and spare parts' },
+    'Мобилен автоключар 24/7. Търговия с автомобили.': { ru: 'Выездной мастер по автоключам 24/7. Продажа автомобилей.', en: 'Mobile auto locksmith 24/7. Car sales.' },
+    'Внос по запитване': { ru: 'Импорт по запросу', en: 'Import on request' },
+    'Сервиз и резервни части': { ru: 'Сервис и запчасти', en: 'Service and spare parts' },
     'Застрахователен брокер': { ru: 'Страховой брокер', en: 'Insurance broker' },
-    'Регистрация в КАТ': { ru: 'Регистрация в КАТ', en: 'Vehicle registration (KAT)' },
-    'Мобилен автоключар': { ru: 'Выездной мастер по автоключам', en: 'Mobile Auto Locksmith' },
+    'КАТ Регистратор': { ru: 'Регистрация в КАТ', en: 'Vehicle registration (KAT)' },
+    'Мобилен автоключар 24/7': { ru: 'Выездной мастер по автоключам 24/7', en: 'Mobile Auto Locksmith 24/7' },
     'Битови ключове': { ru: 'Бытовые ключи', en: 'Household keys' },
     'Дистанционни управления и контрол на достъпа': { ru: 'Пульты управления и контроль доступа', en: 'Remote controls and access control' },
-    'Автомобилни ключове': { ru: 'Автомобильные ключи', en: 'Automotive keys' },
+    'Ключове за автомобили и мотори': { ru: 'Ключи для автомобилей и мотоциклов', en: 'Car and motorcycle keys' },
     'Ценова листа': { ru: 'Прайс-лист', en: 'Price list' },
     'Изтегли PDF': { ru: 'Скачать PDF', en: 'Download PDF' },
     'Автомобилна дейност': { ru: 'Автомобильные услуги', en: 'Automotive Services' },
@@ -45,6 +45,12 @@
     'Спортен': { ru: 'Спортивный', en: 'Sport' },
     'Луксозен': { ru: 'Премиум', en: 'Luxury' },
     /* filter / sort */
+    'Филтри': { ru: 'Фильтры', en: 'Filters' },
+    'Подредба': { ru: 'Сортировка', en: 'Sort by' },
+    'Клас': { ru: 'Класс', en: 'Class' },
+    'Марка': { ru: 'Марка', en: 'Make' },
+    'Изчисти': { ru: 'Сбросить', en: 'Clear' },
+    'Покажи': { ru: 'Показать', en: 'Show' },
     'Подредба:': { ru: 'Сортировка:', en: 'Sort:' },
     'Клас:': { ru: 'Класс:', en: 'Class:' },
     'Всички': { ru: 'Все', en: 'All' },
@@ -63,6 +69,28 @@
     'Екстри': { ru: 'Оснащение', en: 'Features' },
     /* spec labels — general */
     'Модел': { ru: 'Модель', en: 'Model' },
+    'Оборудване': { ru: 'Оснащение', en: 'Equipment' },
+    'Характеристики и оборудване': { ru: 'Характеристики и оснащение', en: 'Specifications and equipment' },
+    '8ст. автоматична': { ru: '8-ступенчатая автоматическая', en: '8-speed automatic' },
+    '6ст. автоматична': { ru: '6-ступенчатая автоматическая', en: '6-speed automatic' },
+    '6ст. ръчна': { ru: '6-ступенчатая механическая', en: '6-speed manual' },
+    'Преден и заден': { ru: 'Передний и задний', en: 'Front and rear' },
+    'Да, жичен': { ru: 'Да, проводной', en: 'Yes, wired' },
+    'Дата на първа регистрация': { ru: 'Дата первой регистрации', en: 'First registration' },
+    'Пробег': { ru: 'Пробег', en: 'Mileage' },
+    'Цвят по каталог': { ru: 'Цвет по каталогу', en: 'Factory colour' },
+    'Брой ключове': { ru: 'Количество ключей', en: 'Number of keys' },
+    'Работен обем': { ru: 'Объём двигателя', en: 'Engine displacement' },
+    'Код на двигателя': { ru: 'Код двигателя', en: 'Engine code' },
+    'Мощност': { ru: 'Мощность', en: 'Power' },
+    'Въртящ момент': { ru: 'Крутящий момент', en: 'Torque' },
+    'Максимална скорост км/ч': { ru: 'Максимальная скорость, км/ч', en: 'Top speed, km/h' },
+    'Подгрев на седалки': { ru: 'Подогрев сидений', en: 'Heated seats' },
+    'Подгрев на волан': { ru: 'Подогрев руля', en: 'Heated steering wheel' },
+    'Електрическо прибиране на огледалата': { ru: 'Электроскладывание зеркал', en: 'Power-folding mirrors' },
+    'Адаптивен круиз контрол': { ru: 'Адаптивный круиз-контроль', en: 'Adaptive cruise control' },
+    'Apple CarPlay / Android Auto': { ru: 'Apple CarPlay / Android Auto', en: 'Apple CarPlay / Android Auto' },
+    '420 Nm комбинирано (300 ДВГ / 265 ел.)': { ru: '420 Nm суммарно (300 ДВС / 265 эл.)', en: '420 Nm combined (300 engine / 265 electric)' },
     'Година на производство': { ru: 'Год выпуска', en: 'Year of Manufacture' },
     'Фейслифт': { ru: 'Рестайлинг', en: 'Facelift' },
     'Километри': { ru: 'Пробег', en: 'Mileage' },
@@ -187,9 +215,9 @@
       en: 'Get in<br><span>touch</span>'
     },
     'contact-sub': {
-      bg: 'За въпроси, огледи или допълнителна информация — не се колебайте да се свържете с нас.<br>Може да ни пишете и във <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.',
-      ru: 'Не стесняйтесь связаться с нами. По вопросам, осмотрам или дополнительной информации.<br>Также можно написать нам в <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.',
-      en: 'For questions, viewings, or additional information — don’t hesitate to contact us.<br>You can also message us on <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> or <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.'
+      bg: 'За въпроси, огледи или допълнителна информация свържете се с нас денонощно.<br>На линия сме във <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.',
+      ru: 'По вопросам, осмотрам или дополнительной информации свяжитесь с нами в любое время суток.<br>Мы на связи в <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.',
+      en: 'For questions, viewings or additional information, contact us 24/7.<br>We are online on <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> or <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.'
     },
     'pen-title': {
       bg: 'Черен <span>Химикал</span>',
@@ -200,7 +228,7 @@
 
   const SERVICES = [
     {
-      title: { bg: 'Внос от чужбина по запитване', ru: 'Импорт из-за рубежа по запросу', en: 'Import from abroad on request' },
+      title: { bg: 'Внос по запитване', ru: 'Импорт по запросу', en: 'Import on request' },
       text: {
         bg: 'Намираме и доставяме автомобил от чужбина според Вашите изисквания и бюджет.\nДоставката отнема до 45 дни. Работим с партньори за Европа, САЩ, Канада, Южна Корея.',
         ru: 'Находим и доставляем автомобиль из-за рубежа в соответствии с Вашими требованиями и бюджетом.\nДоставка занимает до 45 дней. Работаем с партнёрами в Европе, США, Канаде и Южной Корее.',
@@ -208,7 +236,7 @@
       }
     },
     {
-      title: { bg: 'Доверен сервиз и резервни части', ru: 'Проверенный сервис и запчасти', en: 'Trusted service and spare parts' },
+      title: { bg: 'Сервиз и резервни части', ru: 'Сервис и запчасти', en: 'Service and spare parts' },
       text: {
         bg: 'Осигуряваме професионално обслужване за всички видове ремонти по един автомобил в доверен сервиз.\nНамираме подходящите резервни части на най-добрите пазарни цени.',
         ru: 'Обеспечиваем профессиональное обслуживание и все виды ремонта автомобиля в проверенном сервисе.\nНаходим подходящие запчасти по лучшим рыночным ценам.',
@@ -224,7 +252,7 @@
       }
     },
     {
-      title: { bg: 'Регистрация в КАТ', ru: 'Регистрация в КАТ', en: 'Vehicle registration (KAT)' },
+      title: { bg: 'КАТ Регистратор', ru: 'Регистрация в КАТ', en: 'Vehicle registration (KAT)' },
       text: {
         bg: 'Поемаме изцяло процеса по регистрацията на Вашия автомобил, чрез доверен регистратор.',
         ru: 'Полностью берём на себя процесс регистрации Вашего автомобиля через проверенного регистратора.',
@@ -356,7 +384,7 @@
           k('Карта или чип стандартен / криптиран', 'Карта или брелок доступа с шифрованием или без него', 'Standard or encrypted access card or fob')
         ] }
       ] },
-      { icon: 'car', title: k('Автомобилни ключове', 'Автомобильные ключи', 'Car keys'), parts: [
+      { icon: 'car', title: k('Ключове за автомобили и мотори', 'Ключи для автомобилей и мотоциклов', 'Car and motorcycle keys'), parts: [
         { num: '01', title: k('Изработка', 'Изготовление ключей', 'Key cutting and programming'), items: [
           k('Ключ без транспондер', 'Ключ без транспондера', 'Key without a transponder'),
           k('Ключ със стандартен транспондер', 'Ключ со стандартным транспондером', 'Standard transponder key'),

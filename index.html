@@ -37,58 +37,133 @@
     <div class="hero-line"></div>
     <img class="hero-logo" src="images/logo.png" alt="Kupenov Auto">
     <h1>KUPENOV <span>AUTO</span></h1>
-    <p data-i18n>Мобилен автоключар. Търговия с автомобили.</p>
+    <p data-i18n>Мобилен автоключар 24/7. Търговия с автомобили.</p>
     <div class="hero-scroll" data-i18n>Натисни</div>
   </section>
 
   <!-- SECTION NAV -->
   <div class="section-nav" id="sections">
-    <a class="section-nav-btn" href="#stock">
-      <span class="section-nav-icon"><img src="images/nav/stock.png" alt=""></span>
-      <span class="section-nav-title">Налични автомобили</span>
-    </a>
     <a class="section-nav-btn" href="#locksmith">
       <span class="section-nav-icon"><img src="images/nav/locksmith.png" alt=""></span>
-      <span class="section-nav-title">Мобилен автоключар</span>
+      <span class="section-nav-title">Мобилен автоключар 24/7</span>
     </a>
-    <a class="section-nav-btn" href="#services">
-      <span class="section-nav-icon"><img src="images/nav/services.png" alt=""></span>
-      <span class="section-nav-title">Автомобилна дейност</span>
+    <a class="section-nav-btn" href="#stock">
+      <span class="section-nav-icon"><img src="images/nav/stock.png" alt=""></span>
+      <span class="section-nav-title">Търговия с автомобили</span>
     </a>
   </div>
+
+  <!-- LOCKSMITH -->
+  <div class="divider" id="locksmith"><span>Мобилен автоключар 24/7</span></div>
+  <section class="locksmith-section">
+    <div class="services-grid locksmith-grid">
+
+      <button class="service-btn" onclick="openLock(2)">
+        <span class="service-icon"><img src="images/locksmith/car.png" alt=""></span>
+        <span class="service-title">Ключове за автомобили и мотори</span>
+      </button>
+
+      <button class="service-btn" onclick="openLock(0)">
+        <span class="service-icon"><img src="images/locksmith/household.png" alt=""></span>
+        <span class="service-title">Битови ключове</span>
+      </button>
+
+      <button class="service-btn" onclick="openLock(1)">
+        <span class="service-icon"><img src="images/locksmith/remote.png" alt=""></span>
+        <span class="service-title">Дистанционни управления и контрол на достъпа</span>
+      </button>
+
+    </div>
+
+    <!-- "Важно" box under the locksmith buttons; text comes from KA.locksmith.notes (i18n.js) -->
+    <div class="lock-info" id="lockInfo"></div>
+  </section>
 
   <!-- DIVIDER -->
-  <div class="divider" id="stock"><span>Налични автомобили</span></div>
+  <div class="divider" id="stock"><span>Търговия с автомобили</span></div>
 
-  <!-- FILTER -->
+  <!-- CAR SERVICES (part of Търговия с автомобили) -->
+  <section class="services-section services-section--in-stock">
+    <div class="services-grid">
+
+      <button class="service-btn" onclick="openService(0)">
+        <span class="service-icon"><img src="images/services/import.png" alt=""></span>
+        <span class="service-title">Внос по запитване</span>
+      </button>
+
+      <button class="service-btn" onclick="openService(1)">
+        <span class="service-icon"><img src="images/services/service.png" alt=""></span>
+        <span class="service-title">Сервиз и резервни части</span>
+      </button>
+
+      <button class="service-btn" onclick="openService(2)">
+        <span class="service-icon"><img src="images/services/insurance.png" alt=""></span>
+        <span class="service-title">Застрахователен брокер</span>
+      </button>
+
+      <button class="service-btn" onclick="openService(3)">
+        <span class="service-icon"><img src="images/services/kat.png" alt=""></span>
+        <span class="service-title">КАТ Регистратор</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- FILTER: one "Филтри" button that opens a panel with every option (add new groups as .filter-group) -->
   <div class="car-filter">
-    <div class="filter-dropdown" id="sortDropdown">
-      <button class="filter-dropdown-btn" id="sortBtn" aria-haspopup="true" aria-expanded="false">
-        <span class="filter-btn-pre">Подредба:</span>
-        <span id="sortBtnLabel">По подразбиране</span>
+    <span class="filter-count" id="filterCount"></span>
+    <div class="filter-actions">
+    <div class="view-toggle" role="group" aria-label="View">
+      <button class="view-btn active" data-view="grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></button>
+      <button class="view-btn" data-view="list" aria-label="List" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="6" height="6"/><rect x="3.5" y="14" width="6" height="6"/><path d="M13 5.5h8M13 8.5h5M13 15.5h8M13 18.5h5"/></svg></button>
+    </div>
+    <div class="filter-wrap" id="filterWrap">
+      <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span data-i18n>Филтри</span>
+        <span class="filter-badge" id="filterBadge" hidden></span>
         <span class="filter-caret" aria-hidden="true">▾</span>
       </button>
-      <div class="filter-menu filter-menu--single" id="sortMenu" role="menu">
-        <button class="filter-option" data-sort="year-asc" role="menuitemradio">↑ Възходяща година</button>
-        <button class="filter-option" data-sort="year-desc" role="menuitemradio">↓ Низходяща година</button>
-        <button class="filter-option" data-sort="km-asc" role="menuitemradio">↑ Възходящ пробег</button>
-        <button class="filter-option" data-sort="km-desc" role="menuitemradio">↓ Низходящ пробег</button>
+      <div class="filter-panel" id="filterPanel" role="dialog" aria-modal="false">
+        <div class="filter-panel-head">
+          <span data-i18n>Филтри</span>
+          <button class="filter-panel-close" id="filterClose" aria-label="Close">✕</button>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n>Подредба</div>
+          <div class="filter-chips" id="sortChips">
+            <button class="filter-chip active" data-sort="default" data-i18n>По подразбиране</button>
+            <button class="filter-chip" data-sort="year-desc" data-i18n>↓ Низходяща година</button>
+            <button class="filter-chip" data-sort="year-asc" data-i18n>↑ Възходяща година</button>
+            <button class="filter-chip" data-sort="km-asc" data-i18n>↑ Възходящ пробег</button>
+            <button class="filter-chip" data-sort="km-desc" data-i18n>↓ Низходящ пробег</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n>Марка</div>
+          <div class="filter-chips" id="brandChips"></div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n>Гориво</div>
+          <div class="filter-chips" id="fuelChips"></div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n>Клас</div>
+          <div class="filter-chips" id="classChips">
+            <button class="filter-chip" data-class-filter="everyday" data-i18n>Ежедневен</button>
+            <button class="filter-chip" data-class-filter="sport" data-i18n>Спортен</button>
+            <button class="filter-chip" data-class-filter="luxury" data-i18n>Луксозен</button>
+          </div>
+        </div>
+        <div class="filter-panel-foot">
+          <button class="filter-clear" id="filterClear" data-i18n>Изчисти</button>
+          <button class="filter-apply" id="filterApply"><span data-i18n>Покажи</span> <span id="filterApplyCount"></span></button>
+        </div>
       </div>
     </div>
-    <div class="filter-dropdown" id="filterDropdown">
-      <button class="filter-dropdown-btn" id="filterBtn" aria-haspopup="true" aria-expanded="false">
-        <span class="filter-btn-pre">Клас:</span>
-        <span id="filterBtnLabel">Всички</span>
-        <span class="filter-caret" aria-hidden="true">▾</span>
-      </button>
-      <div class="filter-menu" id="filterMenu" role="menu">
-        <button class="filter-option active" data-filter="all" role="menuitemcheckbox">Всички</button>
-        <button class="filter-option active" data-filter="everyday" role="menuitemcheckbox">Ежедневен</button>
-        <button class="filter-option active" data-filter="sport" role="menuitemcheckbox">Спортен</button>
-        <button class="filter-option active" data-filter="luxury" role="menuitemcheckbox">Луксозен</button>
-      </div>
     </div>
   </div>
+  <div class="filter-backdrop" id="filterBackdrop"></div>
 
   <!-- CARS -->
   <section class="cars-section">
@@ -397,29 +472,6 @@
     </div>
   </section>
 
-  <!-- LOCKSMITH -->
-  <div class="divider" id="locksmith"><span>Мобилен автоключар</span></div>
-  <section class="locksmith-section">
-    <div class="services-grid locksmith-grid">
-
-      <button class="service-btn" onclick="openLock(2)">
-        <span class="service-icon"><img src="images/locksmith/car.png" alt=""></span>
-        <span class="service-title">Автомобилни ключове</span>
-      </button>
-
-      <button class="service-btn" onclick="openLock(0)">
-        <span class="service-icon"><img src="images/locksmith/household.png" alt=""></span>
-        <span class="service-title">Битови ключове</span>
-      </button>
-
-      <button class="service-btn" onclick="openLock(1)">
-        <span class="service-icon"><img src="images/locksmith/remote.png" alt=""></span>
-        <span class="service-title">Дистанционни управления и контрол на достъпа</span>
-      </button>
-
-    </div>
-  </section>
-
   <!-- LOCKSMITH MODAL -->
   <div class="service-modal-overlay" id="lockModal" onclick="if(event.target===this)closeLock()">
     <div class="service-modal">
@@ -431,34 +483,6 @@
     </div>
   </div>
 
-
-  <!-- SERVICES -->
-  <div class="divider" id="services"><span>Автомобилна дейност</span></div>
-  <section class="services-section">
-    <div class="services-grid">
-
-      <button class="service-btn" onclick="openService(0)">
-        <span class="service-icon"><img src="images/services/import.png" alt=""></span>
-        <span class="service-title">Внос от чужбина по запитване</span>
-      </button>
-
-      <button class="service-btn" onclick="openService(1)">
-        <span class="service-icon"><img src="images/services/service.png" alt=""></span>
-        <span class="service-title">Доверен сервиз и резервни части</span>
-      </button>
-
-      <button class="service-btn" onclick="openService(2)">
-        <span class="service-icon"><img src="images/services/insurance.png" alt=""></span>
-        <span class="service-title">Застрахователен брокер</span>
-      </button>
-
-      <button class="service-btn" onclick="openService(3)">
-        <span class="service-icon"><img src="images/services/kat.png" alt=""></span>
-        <span class="service-title">Регистрация в КАТ</span>
-      </button>
-
-    </div>
-  </section>
 
   <!-- SERVICE MODAL -->
   <div class="service-modal-overlay" id="serviceModal" onclick="if(event.target===this)closeService()">
@@ -499,7 +523,7 @@
   <section class="contact-section" id="contact">
     <div class="contact-left">
       <h2 data-i18n-html="contact-title">Свържете се<br>с <span>нас</span></h2>
-      <p data-i18n-html="contact-sub">За въпроси, огледи или допълнителна информация — не се колебайте да се свържете с нас.<br>Може да ни пишете и във <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p data-i18n-html="contact-sub">За въпроси, огледи или допълнителна информация свържете се с нас денонощно.<br>На линия сме във <a class="chat-inline" href="viber://chat?number=%2B359889017810">Viber</a> или <a class="chat-inline" href="https://wa.me/359889017810" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
     <div class="contact-right">
       <a href="tel:+359889017810" class="contact-item" style="text-decoration:none; display:flex; align-items:center; gap:16px; padding:20px 24px; border:1px solid var(--border); transition:border-color 0.2s; cursor:pointer;">
@@ -535,66 +559,50 @@
         .sort((a, b) => carName(a).localeCompare(carName(b), 'en', { numeric: true, sensitivity: 'base' }));
       cards.forEach(c => grid.appendChild(c));
 
-      const dropdowns = Array.from(document.querySelectorAll('.filter-dropdown'));
-      function closeAll() {
-        dropdowns.forEach(d => {
-          d.classList.remove('open');
-          d.querySelector('.filter-dropdown-btn').setAttribute('aria-expanded', 'false');
+      /* ── Filters panel: sort (one choice) + class (several; none = all) ── */
+      const wrap = document.getElementById('filterWrap');
+      const toggle = document.getElementById('filterToggle');
+      const backdrop = document.getElementById('filterBackdrop');
+      const sortChips = Array.from(document.querySelectorAll('#sortChips .filter-chip'));
+      const classChips = Array.from(document.querySelectorAll('#classChips .filter-chip'));
+      // Brand and fuel chips come from the cards themselves, so a new car adds its brand/fuel automatically
+      const brandOf = c => carName(c).split(' ')[0];
+      const fuelOf = c => { const sp = c.querySelector('.car-stat span'); return sp ? (sp.dataset.i18nBg || sp.textContent).trim() : ''; };
+      const uniq = a => [...new Set(a)].sort((x, y) => x.localeCompare(y, 'bg'));
+      function makeChips(box, values, attr) {
+        const el = document.getElementById(box);
+        return values.map(v => {
+          const b = document.createElement('button');
+          b.className = 'filter-chip';
+          b.dataset[attr] = v;
+          b.textContent = v;
+          el.appendChild(b);
+          return b;
         });
       }
-      dropdowns.forEach(dd => {
-        const btn = dd.querySelector('.filter-dropdown-btn');
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          const wasOpen = dd.classList.contains('open');
-          closeAll();
-          if (!wasOpen) { dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-        });
-      });
-      document.addEventListener('click', closeAll);
+      const brandChips = makeChips('brandChips', uniq(cards.map(brandOf)), 'brand');
+      const fuelChips = makeChips('fuelChips', uniq(cards.map(fuelOf)), 'fuel');
+      const multiChips = [...brandChips, ...fuelChips, ...classChips];
+      const picked = list => list.filter(c => c.classList.contains('active'));
+      const badge = document.getElementById('filterBadge');
+      const countEl = document.getElementById('filterCount');
+      const applyCount = document.getElementById('filterApplyCount');
+      const lang = () => window.KA_LANG || 'bg';
+      const carsWord = n => ({ bg: n === 1 ? 'автомобил' : 'автомобила', ru: n % 10 === 1 && n % 100 !== 11 ? 'автомобиль' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'автомобиля' : 'автомобилей'), en: n === 1 ? 'car' : 'cars' })[lang()];
 
-      /* class filter — multi-select */
-      const classOptions = Array.from(document.querySelectorAll('#filterMenu .filter-option'));
-      const classLabel = document.getElementById('filterBtnLabel');
-      const classFilters = ['everyday', 'sport', 'luxury'];
-      const names = { everyday: 'Ежедневен', sport: 'Спортен', luxury: 'Луксозен' };
-      const optByFilter = f => document.querySelector(`#filterMenu .filter-option[data-filter="${f}"]`);
-
-      function applyFilter() {
-        const active = classOptions.filter(o => o.classList.contains('active')).map(o => o.dataset.filter);
-        const showAll = active.includes('all') || active.length === 0;
-        cards.forEach(card => card.classList.toggle('hidden', !(showAll || active.includes(card.dataset.class))));
-        const T = window.KA ? window.KA.tr : (s => s);
-        classLabel.textContent = showAll
-          ? T('Всички')
-          : classFilters.filter(f => optByFilter(f).classList.contains('active')).map(f => T(names[f])).join(', ');
+      function openPanel(open) {
+        wrap.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        document.body.classList.toggle('filter-lock', open);
       }
-
-      classOptions.forEach(opt => {
-        opt.addEventListener('click', e => {
-          e.stopPropagation();
-          if (opt.dataset.filter === 'all') {
-            classOptions.forEach(o => o.classList.add('active'));
-          } else if (optByFilter('all').classList.contains('active')) {
-            classOptions.forEach(o => o.classList.remove('active'));
-            opt.classList.add('active');
-          } else {
-            opt.classList.toggle('active');
-            if (!classFilters.some(f => optByFilter(f).classList.contains('active'))) {
-              classOptions.forEach(o => o.classList.add('active'));
-            } else {
-              optByFilter('all').classList.toggle('active', classFilters.every(f => optByFilter(f).classList.contains('active')));
-            }
-          }
-          applyFilter();
-        });
-      });
-
-      /* sort — single-select */
-      const sortDD = document.getElementById('sortDropdown');
-      const sortBtn = document.getElementById('sortBtn');
-      const sortOptions = Array.from(document.querySelectorAll('#sortMenu .filter-option'));
-      const sortLabel = document.getElementById('sortBtnLabel');
+      toggle.addEventListener('click', e => { e.stopPropagation(); openPanel(!wrap.classList.contains('open')); });
+      document.getElementById('filterClose').addEventListener('click', () => openPanel(false));
+      document.getElementById('filterApply').addEventListener('click', () => openPanel(false));
+      backdrop.addEventListener('click', () => openPanel(false));
+      document.getElementById('filterPanel').addEventListener('click', e => e.stopPropagation());
+      document.addEventListener('click', () => openPanel(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') openPanel(false); });
 
       // Mileage comes from the card's own km field, so new cars need no extra attribute
       const km = c => parseInt((c.querySelector('.car-stat:last-child span') || {}).textContent.replace(/\D/g, ''), 10) || 0;
@@ -607,25 +615,55 @@
         sorted.forEach(c => grid.appendChild(c));
       }
 
-      sortOptions.forEach(opt => {
-        opt.addEventListener('click', e => {
-          e.stopPropagation();
-          sortOptions.forEach(o => o.classList.remove('active'));
-          opt.classList.add('active');
-          sortLabel.textContent = opt.textContent;
-          applySort(opt.dataset.sort);
-          sortDD.classList.remove('open');
-          sortBtn.setAttribute('aria-expanded', 'false');
+      function update() {
+        const classes = picked(classChips).map(c => c.dataset.classFilter);
+        const brands = picked(brandChips).map(c => c.dataset.brand);
+        const fuels = picked(fuelChips).map(c => c.dataset.fuel);
+        const T = window.KA ? window.KA.tr : (x => x);
+        fuelChips.forEach(c => { c.textContent = T(c.dataset.fuel, lang()); });
+        let shown = 0;
+        cards.forEach(card => {
+          const hide = (classes.length > 0 && !classes.includes(card.dataset.class)) ||
+                       (brands.length > 0 && !brands.includes(brandOf(card))) ||
+                       (fuels.length > 0 && !fuels.includes(fuelOf(card)));
+          card.classList.toggle('hidden', hide);
+          if (!hide) shown++;
         });
+        const sortActive = !sortChips[0].classList.contains('active');
+        const n = classes.length + brands.length + fuels.length + (sortActive ? 1 : 0);
+        badge.hidden = n === 0;
+        badge.textContent = n;
+        countEl.textContent = shown + ' ' + carsWord(shown);
+        applyCount.textContent = '(' + shown + ')';
+      }
+
+      sortChips.forEach(chip => chip.addEventListener('click', () => {
+        sortChips.forEach(c => c.classList.toggle('active', c === chip));
+        applySort(chip.dataset.sort);
+        update();
+      }));
+      multiChips.forEach(chip => chip.addEventListener('click', () => { chip.classList.toggle('active'); update(); }));
+      document.getElementById('filterClear').addEventListener('click', () => {
+        multiChips.forEach(c => c.classList.remove('active'));
+        sortChips.forEach((c, i) => c.classList.toggle('active', i === 0));
+        applySort('default');
+        update();
       });
 
-      document.addEventListener('ka:lang', () => {
-        applyFilter();
-        const act = document.querySelector('#sortMenu .filter-option.active');
-        sortLabel.textContent = act ? act.textContent : window.KA.tr('По подразбиране');
-      });
+      /* Grid / list view (remembered on this device) */
+      const viewBtns = Array.from(document.querySelectorAll('.view-btn'));
+      function setView(v) {
+        grid.classList.toggle('list-view', v === 'list');
+        viewBtns.forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+        try { localStorage.setItem('ka_view', v); } catch (e) {}
+      }
+      viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+      let savedView = 'grid';
+      try { savedView = localStorage.getItem('ka_view') || 'grid'; } catch (e) {}
+      setView(savedView);
 
-      applyFilter();
+      document.addEventListener('ka:lang', update);
+      update();
     })();
   </script>
     <script>
@@ -665,6 +703,23 @@
       document.getElementById('lockModal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
+    // "Важно" box under the locksmith buttons, re-rendered when the language changes
+    const LOCK_INFO_ICONS = [
+      '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+      '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+      '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M14.5 8.5l2 2"/>',
+      '<path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/>'
+    ];
+    function renderLockInfo() {
+      const L = window.KA && window.KA.locksmith, box = document.getElementById('lockInfo');
+      if (!L || !box) return;
+      const lang = window.KA_LANG || 'bg';
+      const t = o => o[lang] || o.bg;
+      box.innerHTML = '<div class="lock-info-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5h.01"/></svg>' + escHtml(t(L.importantTitle)) + '</div>' +
+        '<ul class="lock-info-list">' + L.notes.map((n, i) => '<li><svg viewBox="0 0 24 24" aria-hidden="true">' + (LOCK_INFO_ICONS[i] || LOCK_INFO_ICONS[0]) + '</svg><span>' + escHtml(t(n)) + '</span></li>').join('') + '</ul>';
+    }
+    renderLockInfo();
+    document.addEventListener('ka:lang', renderLockInfo);
     function closeLock() { document.getElementById('lockModal').classList.remove('open'); document.body.style.overflow = ''; }
     function openContactModal() { document.getElementById('contactModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
     function closeContactModal() { document.getElementById('contactModal').classList.remove('open'); document.body.style.overflow = ''; }

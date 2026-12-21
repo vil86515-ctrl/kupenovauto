@@ -189,7 +189,7 @@ nav.scrolled {
 /* ── SECTION NAV ── */
 .section-nav {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
   padding: 0 60px;
   scroll-margin-top: 110px;
@@ -232,6 +232,7 @@ nav.scrolled {
 .section-nav-icon { position: relative; }
 .section-nav-icon img { height: 84px; width: auto; max-width: 100%; display: block; }
 .section-nav-title {
+  text-wrap: balance;
   position: relative;
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
@@ -310,6 +311,55 @@ nav.scrolled {
 .lock-modal-note p + p { margin-top: 6px; }
 
 
+/* "Важно" box under the locksmith buttons */
+.lock-info {
+  margin-top: 18px;
+  background: #141414;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--gold);
+  padding: 26px 30px 28px;
+}
+.lock-info-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.lock-info svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lock-info-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 36px;
+}
+.lock-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--grey);
+}
+.lock-info-list li svg { margin-top: 1px; }
+@media (max-width: 768px) {
+  .lock-info { padding: 20px 18px 22px; }
+  .lock-info-list { grid-template-columns: 1fr; gap: 14px; }
+  .lock-info-list li { font-size: 15px; gap: 12px; }
+}
+
 /* ── DIVIDER ── */
 .divider {
   display: flex;
@@ -325,6 +375,7 @@ nav.scrolled {
   background: var(--border);
 }
 .divider span {
+  text-wrap: balance;
   font-family: 'Cormorant Garamond', serif;
   font-size: 26px;
   color: var(--gold);
@@ -474,91 +525,107 @@ nav.scrolled {
 /* ── CAR FILTER ── */
 .car-filter {
   display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px;
   padding: 0 60px;
   margin-bottom: 44px;
 }
-.filter-dropdown { position: relative; }
-.filter-dropdown-btn {
+.filter-count { font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); }
+.filter-actions { display: flex; align-items: center; gap: 10px; }
+.view-toggle { display: flex; border: 1px solid var(--border); }
+.view-btn {
+  background: none; border: none; cursor: pointer;
+  width: 48px; height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.view-btn + .view-btn { border-left: 1px solid var(--border); }
+.view-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--grey); stroke-width: 1.5; stroke-linecap: round; transition: stroke 0.2s; }
+.view-btn:hover svg { stroke: var(--gold); }
+.view-btn.active { background: #1c1c1c; }
+.view-btn.active svg { stroke: var(--gold); }
+.filter-wrap { position: relative; }
+.filter-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-width: 210px;
+  gap: 12px;
   background: none;
   border: 1px solid var(--border);
   color: var(--white);
   font-family: 'Jost', sans-serif;
   font-size: 14px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 13px 20px;
+  padding: 13px 22px;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 }
-.filter-dropdown-btn:hover,
-.filter-dropdown.open .filter-dropdown-btn { border-color: var(--gold); color: var(--gold); }
-.filter-btn-pre { color: var(--grey); }
-#filterBtnLabel, #sortBtnLabel {
-  color: var(--gold);
-  flex: 1;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.filter-toggle svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; }
+.filter-toggle:hover, .filter-wrap.open .filter-toggle { border-color: var(--gold); color: var(--gold); }
+.filter-badge {
+  min-width: 22px; height: 22px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--black);
+  font-size: 12px; letter-spacing: 0; font-weight: 500;
 }
+.filter-badge[hidden] { display: none; }
 .filter-caret { font-size: 10px; transition: transform 0.25s; }
-.filter-dropdown.open .filter-caret { transform: rotate(180deg); }
-.filter-menu {
+.filter-wrap.open .filter-caret { transform: rotate(180deg); }
+.filter-panel {
   position: absolute;
-  top: calc(100% + 6px);
-  left: 0; right: 0;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 440px;
   background: #141414;
   border: 1px solid var(--gold);
+  padding: 22px 24px 20px;
   display: none;
-  flex-direction: column;
-  z-index: 50;
+  z-index: 60;
   animation: modalIn 0.2s ease;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
 }
-.filter-dropdown.open .filter-menu { display: flex; }
-.filter-option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.filter-wrap.open .filter-panel { display: block; }
+.filter-panel-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold); letter-spacing: 0.06em;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.filter-panel-close { background: none; border: none; color: var(--grey); font-size: 20px; cursor: pointer; line-height: 1; }
+.filter-panel-close:hover { color: var(--gold); }
+.filter-group + .filter-group { margin-top: 22px; }
+.filter-group-title { font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--grey); margin-bottom: 12px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-chip {
   background: none;
-  border: none;
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
   color: var(--white);
   font-family: 'Jost', sans-serif;
   font-size: 14px;
-  letter-spacing: 0.15em;
-  text-align: center;
-  text-transform: uppercase;
-  padding: 13px 18px;
+  letter-spacing: 0.06em;
+  padding: 9px 14px;
   cursor: pointer;
-  text-align: left;
-  transition: background 0.2s, color 0.2s;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
-.filter-option:last-child { border-bottom: none; }
-.filter-option:hover { background: #1c1c1c; color: var(--gold); }
-.filter-option::before {
-  content: '';
-  width: 15px; height: 15px;
-  border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  line-height: 1;
-  flex-shrink: 0;
-  transition: border-color 0.2s;
+.filter-chip:hover { border-color: var(--gold); color: var(--gold); }
+.filter-chip.active { border-color: var(--gold); background: var(--gold); color: var(--black); }
+.filter-panel-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
 }
-.filter-option.active { color: var(--gold); }
-.filter-option.active::before { content: '✓'; border-color: var(--gold); color: var(--gold); }
-.filter-menu--single .filter-option { justify-content: space-between; }
-.filter-menu--single .filter-option::before { display: none; }
-.filter-menu--single .filter-option.active::after { content: '✓'; color: var(--gold); }
+.filter-clear {
+  background: none; border: none; color: var(--grey); cursor: pointer;
+  font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.filter-clear:hover { color: var(--gold); }
+.filter-apply {
+  background: var(--gold); border: 1px solid var(--gold); color: var(--black); cursor: pointer;
+  font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 12px 22px;
+}
+.filter-apply:hover { background: transparent; color: var(--gold); }
+.filter-backdrop { display: none; }
 .car-card.hidden { display: none; }
 
 /* ── SPECS TABLE ── */
@@ -660,9 +727,10 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
 
 /* ── SERVICES ── */
 .services-section { padding: 0 60px 100px; }
+.services-section.services-section--in-stock { padding-bottom: 36px; }
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 .service-btn {
@@ -796,6 +864,9 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
 @media (min-width: 769px) {
   .service-modal { --mz: 1.25; }
 }
+@media (max-width: 1280px) {
+  .services-section .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1100px) {
   .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services-grid.locksmith-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
@@ -811,9 +882,21 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
   .section-nav-icon img { height: 64px; }
   .section-nav-title { font-size: 19px; }
   .locksmith-section { padding: 0 16px 80px; }
-  .car-filter { padding: 0 16px; }
-  .filter-dropdown { width: 100%; }
-  .filter-dropdown-btn { width: 100%; min-width: 0; }
+  .car-filter { padding: 0 16px; margin-bottom: 24px; }
+  .filter-count { font-size: 12px; letter-spacing: 0.12em; }
+  .filter-toggle { padding: 12px 16px; gap: 10px; }
+  /* phone: the panel slides up from the bottom of the screen */
+  .filter-panel {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto;
+    max-height: 85vh; overflow-y: auto;
+    border: none; border-top: 1px solid var(--gold);
+    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+    animation: filterUp 0.25s ease; z-index: 1001;
+  }
+  .filter-wrap.open .filter-caret { transform: none; }
+  .filter-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; }
+  body.filter-lock { overflow: hidden; }
+  .filter-apply { flex: 1; padding: 15px 18px; }
   .cars-section { padding: 0 16px 80px; }
   .cars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .car-info { padding: 12px 10px 14px; }
@@ -890,4 +973,45 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
     backdrop-filter: blur(6px);
   }
   body:has(.car-head) footer { padding-bottom: 96px; }
+}
+
+/* phone: car services inside "Търговия с автомобили" as a compact 2×2 grid, icon above text */
+@media (max-width: 768px) {
+  .services-section.services-section--in-stock .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .services-section--in-stock .service-btn { flex-direction: column; justify-content: center; text-align: center; padding: 18px 10px; gap: 10px; }
+  .services-section--in-stock .service-title { text-align: center; font-size: 16px; }
+}
+
+@keyframes filterUp { from { transform: translateY(100%); } to { transform: none; } }
+
+/* ── LIST VIEW: photo on the left, name, tags and stats on the right ── */
+.cars-grid.list-view { grid-template-columns: 1fr; gap: 18px; }
+.list-view .car-card { display: grid; grid-template-columns: clamp(260px, 30%, 400px) 1fr; }
+.list-view .car-card:hover { transform: translateY(-2px); }
+.list-view .car-img-wrap { aspect-ratio: 16/10; min-height: 0; height: auto; }
+.list-view .car-img-wrap::after { background: linear-gradient(to left, rgba(10,10,10,0.45) 0%, transparent 40%); }
+.list-view .car-info { display: flex; flex-direction: column; justify-content: center; padding: 22px 40px; }
+.list-view .car-info h2 { font-size: 40px; }
+.list-view .tag-available, .list-view .tag-class { font-size: 14px; padding: 6px 12px; }
+.list-view .car-stat svg { width: 32px; height: 32px; }
+.list-view .car-stat span { font-size: 19px; }
+.list-view .car-info-top { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; flex-wrap: wrap; }
+.list-view .car-info h2 { min-height: 0; }
+.list-view .car-stats { grid-template-columns: repeat(3, max-content); gap: 48px; margin-top: 22px; }
+.list-view .car-stat { flex-direction: row; gap: 10px; padding: 0; text-align: left; }
+@media (max-width: 768px) {
+  .filter-actions { gap: 8px; }
+  .view-btn { width: 44px; height: 44px; }
+  .view-btn svg { width: 18px; height: 18px; }
+  .cars-grid.list-view { grid-template-columns: 1fr; gap: 10px; }
+  .list-view .car-card { grid-template-columns: 42% 1fr; }
+  .list-view .car-img-wrap { aspect-ratio: auto; height: 100%; }
+  .list-view .car-info h2 { font-size: 24px; }
+  .list-view .tag-available, .list-view .tag-class { font-size: 9px; padding: 3px 5px; }
+  .list-view .car-stat svg { width: 20px; height: 20px; }
+  .list-view .car-stat span { font-size: 14px; }
+  .list-view .car-info { padding: 12px 12px 14px; }
+  .list-view .car-info-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .list-view .car-stats { grid-template-columns: 1fr; gap: 5px; margin-top: 10px; }
+  .list-view .car-stat { gap: 8px; }
 }
