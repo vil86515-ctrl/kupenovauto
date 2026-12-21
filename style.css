@@ -987,6 +987,7 @@ footer p { font-size: 14px; color: var(--grey); letter-spacing: 0.08em; }
 /* ── LIST VIEW: photo on the left, name, tags and stats on the right ── */
 .cars-grid.list-view { grid-template-columns: 1fr; gap: 18px; }
 .list-view .car-card { display: grid; grid-template-columns: clamp(260px, 30%, 400px) 1fr; }
+.list-view .car-card.hidden { display: none; }
 .list-view .car-card:hover { transform: translateY(-2px); }
 .list-view .car-img-wrap { aspect-ratio: 16/10; min-height: 0; height: auto; }
 .list-view .car-img-wrap::after { background: linear-gradient(to left, rgba(10,10,10,0.45) 0%, transparent 40%); }

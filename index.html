@@ -698,7 +698,6 @@
         if (p.title) html += '<div class="lock-modal-sub">' + (p.num ? '<span>' + p.num + '</span>' : '') + escHtml(t(p.title)) + '</div>';
         html += '<ul class="lock-modal-list">' + p.items.map(it => '<li>' + escHtml(t(it)) + '</li>').join('') + '</ul>';
       });
-      html += '<div class="lock-modal-note"><div class="lock-modal-note-title">' + escHtml(t(L.importantTitle)) + '</div>' + L.notes.map(n => '<p>' + escHtml(t(n)) + '</p>').join('') + '</div>';
       document.getElementById('lockModalBody').innerHTML = html;
       document.getElementById('lockModal').classList.add('open');
       document.body.style.overflow = 'hidden';
