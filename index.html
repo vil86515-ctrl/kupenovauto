@@ -588,7 +588,7 @@
       const countEl = document.getElementById('filterCount');
       const applyCount = document.getElementById('filterApplyCount');
       const lang = () => window.KA_LANG || 'bg';
-      const carsWord = n => ({ bg: n === 1 ? 'автомобил' : 'автомобила', ru: n % 10 === 1 && n % 100 !== 11 ? 'автомобиль' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'автомобиля' : 'автомобилей'), en: n === 1 ? 'car' : 'cars' })[lang()];
+      const carsWord = n => ({ bg: n === 1 ? 'автомобил наличен' : 'автомобила налични', ru: (n % 10 === 1 && n % 100 !== 11 ? 'автомобиль' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'автомобиля' : 'автомобилей')) + ' в наличии', en: (n === 1 ? 'car' : 'cars') + ' available' })[lang()];
 
       function openPanel(open) {
         wrap.classList.toggle('open', open);
