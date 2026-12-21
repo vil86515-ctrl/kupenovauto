@@ -45,7 +45,7 @@ nav.scrolled {
 .nav-contact a {
   color: var(--white);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.05em;
   opacity: 0.8;
   transition: opacity 0.2s, color 0.2s;
@@ -152,7 +152,7 @@ nav.scrolled {
   text-wrap: balance;
   padding: 0 20px;
   margin-top: 16px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--grey);
@@ -172,7 +172,7 @@ nav.scrolled {
   text-align: center;
   gap: 8px;
   color: var(--grey);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   animation: fadeUp 1s ease 1s both;
@@ -234,7 +234,7 @@ nav.scrolled {
 .section-nav-title {
   position: relative;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.3;
@@ -258,7 +258,7 @@ nav.scrolled {
 /* locksmith popup: grouped list */
 .lock-modal-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--gold);
@@ -266,7 +266,7 @@ nav.scrolled {
   margin-bottom: 14px;
 }
 .lock-modal-sub {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--gold);
@@ -280,7 +280,7 @@ nav.scrolled {
 .lock-modal-list li {
   position: relative;
   padding: 5px 0 5px 18px;
-  font-size: 14px;
+  font-size: 15px;
   color: #aaa;
   line-height: 1.6;
 }
@@ -296,12 +296,12 @@ nav.scrolled {
   margin-top: 22px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--grey);
   line-height: 1.6;
 }
 .lock-modal-note-title {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--gold);
@@ -326,7 +326,7 @@ nav.scrolled {
 }
 .divider span {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
+  font-size: 24px;
   color: var(--gold);
   letter-spacing: 0.15em;
   text-align: center;
@@ -343,6 +343,7 @@ nav.scrolled {
 /* ── CAR CARD ── */
 .car-card {
   background: var(--card);
+  container-type: inline-size;
   border: 1px solid var(--border);
   overflow: hidden;
   cursor: pointer;
@@ -376,7 +377,7 @@ nav.scrolled {
   top: 16px; right: 16px;
   background: var(--gold);
   color: var(--black);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -390,9 +391,13 @@ nav.scrolled {
   align-items: center;
   gap: 12px;
 }
+/* narrow cards (iPad portrait, small windows): tags go under the name so it stays on one line */
+@container (max-width: 380px) {
+  .car-info-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
 .car-info h2 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.1;
@@ -437,7 +442,7 @@ nav.scrolled {
   stroke-linejoin: round;
 }
 .car-stat span {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--white);
   white-space: nowrap;
@@ -446,7 +451,7 @@ nav.scrolled {
   background: var(--gold);
   color: var(--black);
   border: 1px solid var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -458,7 +463,7 @@ nav.scrolled {
   background: transparent;
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 4px 12px;
@@ -485,7 +490,7 @@ nav.scrolled {
   border: 1px solid var(--border);
   color: var(--white);
   font-family: 'Jost', sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 13px 20px;
@@ -526,7 +531,7 @@ nav.scrolled {
   border-bottom: 1px solid var(--border);
   color: var(--white);
   font-family: 'Jost', sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.15em;
   text-align: center;
   text-transform: uppercase;
@@ -544,7 +549,7 @@ nav.scrolled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   flex-shrink: 0;
   transition: border-color 0.2s;
@@ -562,7 +567,7 @@ nav.scrolled {
   border: 1px solid var(--border);
   color: var(--white);
   font-family: 'Jost', sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   padding: 10px 20px;
@@ -580,7 +585,7 @@ nav.scrolled {
 .specs-wrapper.open { display: block; }
 .specs-section { margin-bottom: 16px; }
 .specs-section-title {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
@@ -591,7 +596,7 @@ nav.scrolled {
 .specs-table { width: 100%; border-collapse: collapse; }
 .specs-table tr { border-bottom: 1px solid rgba(42,42,42,0.6); }
 .specs-table tr:last-child { border-bottom: none; }
-.specs-table td { padding: 7px 4px; font-size: 13px; color: var(--grey); }
+.specs-table td { padding: 7px 4px; font-size: 14px; color: var(--grey); }
 .specs-table td:first-child { color: var(--white); opacity: 0.85; width: 55%; }
 .specs-table td:last-child { text-align: right; color: var(--white); }
 
@@ -606,13 +611,13 @@ nav.scrolled {
 }
 .contact-left h2 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
+  font-size: 52px;
   font-weight: 600;
   line-height: 1.1;
   margin-bottom: 16px;
 }
 .contact-left h2 span { color: var(--gold); }
-.contact-left p { color: var(--grey); font-size: 14px; line-height: 1.7; max-width: 420px; }
+.contact-left p { color: var(--grey); font-size: 15px; line-height: 1.7; max-width: 420px; }
 .contact-right { display: flex; flex-direction: column; gap: 20px; }
 .contact-item {
   display: flex;
@@ -634,7 +639,7 @@ nav.scrolled {
 .contact-item a {
   color: var(--white);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.05em;
   transition: color 0.2s;
 }
@@ -651,7 +656,7 @@ footer {
 footer img { height: 32px; opacity: 0.8; display: block; transition: opacity 0.2s; }
 footer a { display: inline-flex; cursor: pointer; }
 footer a:hover img { opacity: 1; }
-footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
+footer p { font-size: 13px; color: var(--grey); letter-spacing: 0.08em; }
 
 /* ── SERVICES ── */
 .services-section { padding: 0 60px 100px; }
@@ -685,7 +690,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   min-width: 0;
   overflow-wrap: break-word;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.3;
@@ -698,7 +703,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   background: transparent;
   color: var(--gold);
   font-family: 'Jost', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   padding: 16px 44px;
@@ -754,7 +759,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
 .service-modal-icon img { width: 60px; height: 60px; object-fit: contain; }
 .service-modal-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--gold);
@@ -767,7 +772,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   margin-bottom: 20px;
 }
 .service-modal-text {
-  font-size: 14px;
+  font-size: 15px;
   color: #aaa;
   line-height: 1.85;
   white-space: pre-line;
@@ -799,12 +804,12 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   nav { padding: 16px 24px; }
   .divider { padding: 0 16px; gap: 12px; }
   .divider::before, .divider::after { min-width: 22px; }
-  .divider span { font-size: 20px; letter-spacing: 0.1em; }
+  .divider span { font-size: 21px; letter-spacing: 0.1em; }
   .section-nav { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px; }
   .section-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .section-nav-btn { padding: 28px 12px; gap: 14px; }
   .section-nav-icon img { height: 64px; }
-  .section-nav-title { font-size: 17px; }
+  .section-nav-title { font-size: 18px; }
   .locksmith-section { padding: 0 16px 80px; }
   .car-filter { padding: 0 16px; }
   .filter-dropdown { width: 100%; }
@@ -813,23 +818,23 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   .cars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .car-info { padding: 12px 10px 14px; }
   .car-info-top { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .car-info h2 { font-size: 18px; letter-spacing: 0.02em; }
+  .car-info h2 { font-size: 19px; letter-spacing: 0.02em; }
   .car-tags { gap: 4px; flex-wrap: wrap; }
-  .tag-available, .tag-class { font-size: 8px; letter-spacing: 0.08em; padding: 3px 6px; }
+  .tag-available, .tag-class { font-size: 9px; letter-spacing: 0.08em; padding: 3px 6px; }
   .car-stats { grid-template-columns: 1fr; gap: 6px; margin-top: 12px; }
   .car-stat { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 0; text-align: left; }
   .car-stat svg { width: 18px; height: 18px; flex-shrink: 0; }
-  .car-stat span { font-size: 12px; letter-spacing: 0.02em; }
+  .car-stat span { font-size: 13px; letter-spacing: 0.02em; }
   .services-section { padding: 0 16px 80px; }
   .services-grid { grid-template-columns: 1fr; gap: 10px; }
   .service-btn { padding: 22px 18px; gap: 16px; }
   .services-grid.locksmith-grid { grid-template-columns: 1fr; }
   .locksmith-actions { margin-top: 28px; flex-direction: column; align-items: stretch; }
   .locksmith-actions .contact-cta { align-self: stretch; min-width: 0; }
-  .lock-modal-title { font-size: 24px; }
-  .service-title { font-size: 16px; }
+  .lock-modal-title { font-size: 26px; }
+  .service-title { font-size: 17px; }
   .service-modal { padding: 36px 26px; }
-  .service-modal-title { font-size: 24px; }
+  .service-modal-title { font-size: 26px; }
   .contact-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
   footer { padding: 20px 24px; flex-direction: column; gap: 12px; text-align: center; }
 }
@@ -851,7 +856,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
   gap: 8px;
   color: var(--grey);
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin-bottom: 18px;
@@ -860,7 +865,7 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
 .car-head .back-link:hover { color: var(--gold); }
 .car-head h1 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 52px;
+  font-size: 56px;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.05;
@@ -871,8 +876,8 @@ footer p { font-size: 12px; color: var(--grey); letter-spacing: 0.08em; }
 
 @media (max-width: 768px) {
   .car-head { padding: 108px 20px 22px; }
-  .car-head h1 { font-size: 34px; }
-  .car-head .back-link { font-size: 11px; margin-bottom: 12px; }
+  .car-head h1 { font-size: 36px; }
+  .car-head .back-link { font-size: 12px; margin-bottom: 12px; }
   /* phone: contact button sits fixed at the bottom of the screen */
   .car-head .car-head-cta {
     position: fixed;
