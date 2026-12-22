@@ -17,10 +17,11 @@
 
   const MAP = {
     /* chrome / dividers / chips */
-    'Търговия с автомобили': { ru: 'Продажа автомобилей', en: 'Car Sales' },
+    'Автомобилна търговия': { ru: 'Автомобильная торговля', en: 'Car Trade' },
+    '© 2026 Купенов Ауто ЕООД — Driven by excellence': { ru: '© 2026 Купенов Ауто ООО — Driven by excellence', en: '© 2026 Kupenov Auto LTD — Driven by excellence' },
     'Услуги': { ru: 'Услуги', en: 'Services' },
     'Натисни': { ru: 'Нажмите', en: 'Click' },
-    'Мобилен автоключар 24/7. Търговия с автомобили.': { ru: 'Выездной мастер по автоключам 24/7. Продажа автомобилей.', en: 'Mobile auto locksmith 24/7. Car sales.' },
+    'Мобилен автоключар 24/7. Автомобилна търговия.': { ru: 'Выездной мастер по автоключам 24/7. Автомобильная торговля.', en: 'Mobile auto locksmith 24/7. Car trade.' },
     'Внос по запитване': { ru: 'Импорт по запросу', en: 'Import on request' },
     'Сервиз и резервни части': { ru: 'Сервис и запчасти', en: 'Service and spare parts' },
     'Застрахователен брокер': { ru: 'Страховой брокер', en: 'Insurance broker' },
