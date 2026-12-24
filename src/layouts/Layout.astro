@@ -1,0 +1,47 @@
+---
+// Shared page shell: SEO tags, icons, fonts, the main stylesheet and analytics.
+// Page-specific <style> goes in via slot="head".
+interface Props { title: string; desc: string; url: string; image: string; imageAlt: string; ld: object; keywords?: string }
+const { title, desc, url, image, imageAlt, ld, keywords } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO -->
+  <title>{title}</title>
+  <meta name="description" content={desc}>
+  {keywords && <meta name="keywords" content={keywords}>}
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href={url}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kupenov Auto">
+  <meta property="og:locale" content="bg_BG">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={image}>
+  <meta property="og:image:alt" content={imageAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={desc}>
+  <meta name="twitter:image" content={image}>
+  <meta name="theme-color" content="#0a0a0a">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2).replace(/</g, '\\u003c')}></script>
+  <!-- /SEO -->
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <slot name="head" />
+  <!-- Vercel Web Analytics -->
+  <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script is:inline defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<slot />
+</body>
+</html>

@@ -1,0 +1,20 @@
+---
+// Top bar on car pages and the price list: logo back to home + language menu.
+---
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <a href="index.html"><img src="images/logo.png" alt="Kupenov Auto"></a>
+    </div>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Език / Language">
+        <span class="lang-code" id="langCurrentCode">БГ</span>
+        <span class="lang-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu">
+        <button class="lang-option active" data-lang="bg" role="menuitemradio" aria-label="Български"><span class="lang-code">БГ</span></button>
+        <button class="lang-option" data-lang="ru" role="menuitemradio" aria-label="Русский"><span class="lang-code">РУ</span></button>
+        <button class="lang-option" data-lang="en" role="menuitemradio" aria-label="English"><span class="lang-code">EN</span></button>
+      </div>
+    </div>
+  </nav>
