@@ -241,6 +241,18 @@ const seo = {
     </div>
   </div>
 
+  <!-- ADDRESS MODAL: map picture per language + Google Maps link -->
+  <div class="service-modal-overlay" id="addressModal" onclick="if(event.target===this)closeAddress()">
+    <div class="service-modal address-modal">
+      <span class="service-modal-close" onclick="closeAddress()">✕</span>
+      <h3 class="service-modal-title" id="addressTitle"></h3>
+      <div class="service-modal-rule"></div>
+      <a href="https://maps.app.goo.gl/moxUsjbv7AMpLpAV6" target="_blank" rel="noopener" class="address-map"><img id="addressMap" src="images/map/map-bg.jpg" alt="" width="900" height="900" loading="lazy"></a>
+      <p class="service-modal-text" id="addressText"></p>
+      <a class="incoming-modal-btn address-btn" id="addressBtn" href="https://maps.app.goo.gl/moxUsjbv7AMpLpAV6" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+
   <!-- SERVICE MODAL -->
   <div class="service-modal-overlay" id="serviceModal" onclick="if(event.target===this)closeService()">
     <div class="service-modal">
@@ -273,6 +285,10 @@ const seo = {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="var(--gold)"/></svg>
         <span style="color:var(--white); font-size:16px; letter-spacing:0.05em;">Instagram</span>
       </a>
+      <div class="contact-item" onclick="openAddress()" style="display:flex; align-items:center; gap:16px; padding:20px 24px; border:1px solid var(--border); transition:border-color 0.2s; cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span style="color:var(--white); font-size:16px; letter-spacing:0.05em;" data-i18n>Адрес</span>
+      </div>
     </div>
   </section>
 
@@ -420,7 +436,7 @@ const seo = {
       document.getElementById('serviceModal').classList.remove('open');
       document.body.style.overflow = '';
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeService(); closeContactModal(); closeLock(); closeIncoming(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeService(); closeContactModal(); closeLock(); closeIncoming(); closeAddress(); } });
     // Locksmith services: popup with the list for the chosen group, in the current language
     function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
     function openLock(i) {
@@ -475,6 +491,22 @@ const seo = {
       document.body.style.overflow = 'hidden';
     }
     function closeIncoming() { document.getElementById('incomingModal').classList.remove('open'); document.body.style.overflow = ''; }
+    // Address popup: map picture and text in the current language
+    const ADDRESS_TXT = {
+      bg: { title: 'Адрес', text: 'бул. „Климент Охридски“, Студентски град, 1756 София', btn: 'Отвори в Google Maps', alt: 'Карта до Купенов Ауто' },
+      ru: { title: 'Адрес', text: 'бул. «Климент Охридски», Студентский городок, 1756 София', btn: 'Открыть в Google Maps', alt: 'Карта проезда к Купенов Ауто' },
+      en: { title: 'Address', text: 'Kliment Ohridski Blvd., Studentski Grad, 1756 Sofia', btn: 'Open in Google Maps', alt: 'Map to Kupenov Auto' }
+    };
+    function renderAddress() {
+      const l = ADDRESS_TXT[window.KA_LANG] ? window.KA_LANG : 'bg', t = ADDRESS_TXT[l], img = document.getElementById('addressMap');
+      document.getElementById('addressTitle').textContent = t.title;
+      document.getElementById('addressText').textContent = t.text;
+      document.getElementById('addressBtn').textContent = t.btn;
+      img.src = 'images/map/map-' + l + '.jpg'; img.alt = t.alt;
+    }
+    function openAddress() { renderAddress(); document.getElementById('addressModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeAddress() { document.getElementById('addressModal').classList.remove('open'); document.body.style.overflow = ''; }
+    document.addEventListener('ka:lang', renderAddress);
     function closeContactModal() { document.getElementById('contactModal').classList.remove('open'); document.body.style.overflow = ''; }
     // Fast animated scrolling inside the home page (nav logo, hero, section buttons)
     (function () {

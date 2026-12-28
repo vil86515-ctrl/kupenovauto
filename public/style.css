@@ -873,6 +873,13 @@ a.service-btn { text-decoration: none; }
 }
 .incoming-modal-btn:hover { background: transparent; color: var(--gold); }
 
+/* Address popup */
+.address-map { display: block; margin-top: 4px; border: 1px solid var(--border); transition: border-color 0.2s; }
+.address-map:hover { border-color: var(--gold); }
+.address-map img { display: block; width: 100%; height: auto; }
+.address-modal .service-modal-text { margin-top: 18px; }
+.address-btn { display: block; text-align: center; text-decoration: none; box-sizing: border-box; }
+
 /* ── ANIMATIONS ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
